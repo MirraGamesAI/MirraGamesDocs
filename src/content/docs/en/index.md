@@ -11,11 +11,11 @@ hero:
       icon: right-arrow
 products:
   - title: MirraSDK for Unity
-    description: One API for ads, purchases, saves and more on every platform.
+    description: One C# API for ads, purchases, saves and more, with a configuration for each platform.
     link: mirrasdk/
     icon: seti:c-sharp
   - title: mirraSDK.js
-    description: The same API for HTML5 games made without Unity.
+    description: MirraSDK for HTML5 games made without Unity, in one JavaScript file.
     link: mirrasdk-js/
     icon: seti:javascript
   - title: DreamsTemplate
@@ -30,6 +30,6 @@ products:
 
 ### Which one do I need
 
-1. A Unity game: install MirraSDK for Unity, and use DreamsTemplate for WebGL builds.
+1. A Unity game: install MirraSDK for Unity, and use DreamsTemplate for WebGL builds. Playgama builds use the `Bridge` template instead.
 2. An HTML5 game without Unity: use mirraSDK.js.
 3. A build ready to send: go through the publishing checklist for its platform first.
