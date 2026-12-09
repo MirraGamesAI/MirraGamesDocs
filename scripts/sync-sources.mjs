@@ -87,16 +87,30 @@ const sources = [
 // GitHub alert type -> Starlight aside variant.
 const asideVariants = { NOTE: 'note', TIP: 'tip', IMPORTANT: 'note', WARNING: 'caution', CAUTION: 'danger' };
 
+const attempts = 3;
+
+// Network failures, timeouts and HTTP 429 or 5xx are retried after 2 and 4 seconds; any other HTTP error fails at once.
 async function request(url, { optional = false, api = false } = {}) {
   const headers = { 'User-Agent': 'mirragames-docs-sync' };
   if (api) {
     headers.Accept = 'application/vnd.github+json';
     if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   }
-  const response = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
-  if (optional && response.status === 404) return null;
-  if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
-  return response;
+  for (let attempt = 1; ; attempt++) {
+    let failure;
+    try {
+      const response = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
+      if (optional && response.status === 404) return null;
+      if (response.ok) return response;
+      failure = new Error(`HTTP ${response.status} for ${url}`);
+      if (response.status !== 429 && response.status < 500) throw failure;
+    } catch (error) {
+      if (error === failure) throw error;
+      failure = error;
+    }
+    if (attempt === attempts) throw failure;
+    await new Promise((resolve) => setTimeout(resolve, 2_000 * attempt));
+  }
 }
 
 async function latestRelease(repository) {

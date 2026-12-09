@@ -2,7 +2,8 @@
 // and read the same on GitHub:
 // - a `### <N>. <Title>` section becomes a numbered step card,
 // - a paragraph starting with `Check:` or `Проверка:` becomes a check line,
-// - a `### Important` or `### Важно` section becomes a Starlight caution aside.
+// - a `### Important` or `### Важно` section becomes a Starlight caution aside,
+// - a table gets its column name on every cell, so narrow screens can show each row as a card.
 // Sätteri hast plugin; it runs before Starlight assigns heading ids and anchor links.
 
 const stepPrefix = /^(\d+)\.(\s+)/;
@@ -70,6 +71,44 @@ function checkLine(node) {
   ]);
 }
 
+function childElements(node, tagName) {
+  return (node?.children ?? []).filter((child) => child.type === 'element' && child.tagName === tagName);
+}
+
+// Phones show each row as a card (see `.stack-table` in theme.css). Explicit roles keep the table
+// semantics that `display: block` would otherwise drop, and `data-label` names each cell's column.
+function stackTable(node, ctx) {
+  if (!isElement(node, new Set(['table']))) return null;
+  const [head] = childElements(node, 'thead');
+  const labels = childElements(childElements(head, 'tr')[0], 'th').map((cell) => ctx.textContent(cell).trim());
+  if (labels.length < 2) return null;
+  const row = (tr, cell) => ({
+    ...tr,
+    properties: { ...tr.properties, role: 'row' },
+    children: tr.children.map((child) => (child.type === 'element' ? cell(child) : child)),
+  });
+  let column = 0;
+  const bodyCell = (td) => ({ ...td, properties: { ...td.properties, role: 'cell', 'data-label': labels[column++] ?? '' } });
+  const headCell = (th) => ({ ...th, properties: { ...th.properties, role: 'columnheader' } });
+  return {
+    ...node,
+    properties: { ...node.properties, role: 'table', class: 'stack-table' },
+    children: node.children.map((group) => {
+      if (group.type !== 'element') return group;
+      const isHead = group.tagName === 'thead';
+      return {
+        ...group,
+        properties: { ...group.properties, role: 'rowgroup' },
+        children: group.children.map((tr) => {
+          if (tr.type !== 'element') return tr;
+          column = 0;
+          return row(tr, isHead ? headCell : bodyCell);
+        }),
+      };
+    }),
+  };
+}
+
 function importantAside(title, body) {
   return element('aside', { 'aria-label': title, class: 'starlight-aside starlight-aside--caution' }, [
     element('p', { class: 'starlight-aside__title', 'aria-hidden': 'true' }, [
@@ -86,9 +125,9 @@ export default {
     const children = [...root.children];
     for (let index = 0; index < children.length; index++) {
       const node = children[index];
-      const check = checkLine(node);
-      if (check) {
-        ctx.replaceNode(node, check);
+      const replacement = checkLine(node) ?? stackTable(node, ctx);
+      if (replacement) {
+        ctx.replaceNode(node, replacement);
         continue;
       }
       if (!isElement(node, new Set(['h3']))) continue;
@@ -101,7 +140,7 @@ export default {
       while (index + 1 < children.length && !isElement(children[index + 1], headingTags)) {
         body.push(children[++index]);
       }
-      const content = body.map((child) => checkLine(child) ?? child);
+      const content = body.map((child) => checkLine(child) ?? stackTable(child, ctx) ?? child);
       const section = step
         ? element('section', { class: 'guide-step' }, [step, ...content])
         : importantAside(title, content);
