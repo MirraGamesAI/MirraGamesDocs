@@ -22,6 +22,7 @@ Every page is a Markdown file written in a small, strict subset, so it reads the
 2. A paragraph that starts with `Check:` (Russian `Проверка:`) becomes a green check line. End every step with one.
 3. A final `### Important` (Russian `### Важно`) section becomes an amber warning box.
 4. API pages open with one sentence of purpose, then `### Quick example`, then a `### Members` table with the columns `Member`, `Type` and `What it does`.
+5. On phones every table row becomes a card titled by its first cell, with the other cells under their column names. Put the name of each row, such as the member or setting, in the first column.
 
 ### Links
 
