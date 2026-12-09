@@ -50,8 +50,9 @@ public class AnalyticsExample : MonoBehaviour {
 - `MirraWebConfiguration`: `GameIsReady` reaches Yandex Games, CrazyGames, Poki and CoolMath.
 - `MirraWebConfiguration`: `GameplayStart` reaches Yandex Games, CrazyGames, Poki, CoolMath and GamePix.
 - `MirraWebConfiguration`: `GameplayStop` reaches Yandex Games, CrazyGames, Poki and CoolMath.
-- `MirraWebConfiguration`: `GameplayRestart` reaches CoolMath and GamePix.
-- Yandex Games, CrazyGames and Poki ignore `GameplayRestart`. After `GameplayStop`, call `GameplayStart` before `GameplayRestart`, or these platforms still see play as stopped.
+- `MirraWebConfiguration`: CoolMath and GamePix get `GameplayRestart` as a restart event.
+- Yandex Games, CrazyGames and Poki have no restart event. There `GameplayRestart` after `GameplayStop` sends `GameplayStart`.
+- `MirraWebConfiguration`: during an ad, `GameplayRestart` waits until the ad ends.
 - `YouTubePlayablesConfiguration`: `GameIsReady` sends `firstFrameReady`, if the page has not sent it yet, and then `gameReady`.
 - `level` is sent only where the platform uses it, such as CoolMath and GamePix.
 - Android, iOS and the Editor: `GameIsReady`, `GameplayStart`, `GameplayRestart` and `GameplayStop` only log a warning.

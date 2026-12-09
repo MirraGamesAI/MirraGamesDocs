@@ -22,10 +22,7 @@ if (sdk.payments.isAvailable && sdk.payments.products.length > 0) {
 function onBuyClick() {
   sdk.payments.purchase(
     productTag,
-    async () => {
-      await sdk.payments.updatePurchases();
-      console.log('Bought:', sdk.payments.isProductPurchased(productTag));
-    },
+    () => console.log('Bought:', sdk.payments.isProductPurchased(productTag)),
     (error) => console.log('Purchase failed:', error)
   );
 }
@@ -57,5 +54,5 @@ function onBuyClick() {
 ### Важно
 
 1. Товары и покупки загружаются во время `createInstance`.
-2. Покупка не обновляет `purchases`. Вызовите `await sdk.payments.updatePurchases()` перед `isProductPurchased`.
-3. `purchase` удаляет всех слушателей `onPurchaseSuccess` и `onPurchaseError`, включая ваших. Используйте аргументы `onSuccess` и `onError`.
+2. Успешная покупка добавляет свой тег в `purchases` до вызова `onSuccess`. Товар, купленный дважды, будет в списке дважды.
+3. Слушатели, которые вы добавили в `onPurchaseSuccess` и `onPurchaseError`, сохраняются между покупками и срабатывают при каждой из них.

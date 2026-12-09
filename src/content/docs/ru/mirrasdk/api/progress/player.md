@@ -51,7 +51,7 @@ public class PlayerExample : MonoBehaviour {
 - `MirraWebConfiguration`: если игрок уже вошел, `InvokeLogin` сразу вызывает `onLoginSuccess`.
 - `MirraWebConfiguration`: поля с именами обновляются до вызова `onLoginSuccess`.
 - `MirraWebConfiguration`: поля, которые площадка не сообщает, равны пустой строке.
-- `MirraWebConfiguration` на площадке без аккаунтов, например Poki, и на `localhost`: `InvokeLogin` вызывает `onLoginError`, а затем `onLoginSuccess`. После этого `IsLoggedIn` становится `true`.
+- `MirraWebConfiguration` на площадке без аккаунтов, например Poki, и на `localhost`: `InvokeLogin` вызывает только `onLoginError`, а `IsLoggedIn` остается `false`.
 - Редактор и конфигурации без аккаунтов: поля с именами и `UniqueId` равны `null`, а `IsLoggedIn` равно `false`.
 - Редактор и конфигурации без аккаунтов: `InvokeLogin` вызывает `onLoginError`.
 

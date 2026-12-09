@@ -51,7 +51,7 @@ public class PlayerExample : MonoBehaviour {
 - `MirraWebConfiguration`: if the player is already logged in, `InvokeLogin` calls `onLoginSuccess` at once.
 - `MirraWebConfiguration`: the name fields are updated before `onLoginSuccess` runs.
 - `MirraWebConfiguration`: fields the platform does not report are empty strings.
-- `MirraWebConfiguration` on a portal without player accounts, such as Poki, and on `localhost`: `InvokeLogin` calls `onLoginError` and then `onLoginSuccess`. `IsLoggedIn` then becomes `true`.
+- `MirraWebConfiguration` on a portal without player accounts, such as Poki, and on `localhost`: `InvokeLogin` calls only `onLoginError`, and `IsLoggedIn` stays `false`.
 - Editor and configurations without player accounts: the name fields and `UniqueId` are `null`, and `IsLoggedIn` is `false`.
 - Editor and configurations without player accounts: `InvokeLogin` calls `onLoginError`.
 

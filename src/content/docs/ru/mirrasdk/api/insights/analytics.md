@@ -50,8 +50,9 @@ public class AnalyticsExample : MonoBehaviour {
 - `MirraWebConfiguration`: `GameIsReady` получают Яндекс Игры, CrazyGames, Poki и CoolMath.
 - `MirraWebConfiguration`: `GameplayStart` получают Яндекс Игры, CrazyGames, Poki, CoolMath и GamePix.
 - `MirraWebConfiguration`: `GameplayStop` получают Яндекс Игры, CrazyGames, Poki и CoolMath.
-- `MirraWebConfiguration`: `GameplayRestart` получают CoolMath и GamePix.
-- Яндекс Игры, CrazyGames и Poki не получают `GameplayRestart`. После `GameplayStop` вызовите `GameplayStart` до `GameplayRestart`, иначе эти площадки будут считать игру остановленной.
+- `MirraWebConfiguration`: CoolMath и GamePix получают `GameplayRestart` как событие перезапуска.
+- У Яндекс Игр, CrazyGames и Poki нет события перезапуска. Там `GameplayRestart` после `GameplayStop` отправляет `GameplayStart`.
+- `MirraWebConfiguration`: во время рекламы `GameplayRestart` ждет ее окончания.
 - `YouTubePlayablesConfiguration`: `GameIsReady` отправляет `firstFrameReady`, если страница его еще не отправила, а затем `gameReady`.
 - `level` передается только туда, где площадка его использует, например на CoolMath и GamePix.
 - Android, iOS и редактор: вызовы `GameIsReady`, `GameplayStart`, `GameplayRestart` и `GameplayStop` только пишут предупреждение в лог.

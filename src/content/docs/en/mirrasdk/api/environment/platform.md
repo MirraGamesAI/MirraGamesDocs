@@ -56,7 +56,9 @@ http://localhost:8080/?mirraPlatform=CrazyGames
 - On any other host the parameter is ignored, so the same build can be uploaded unchanged.
 - `Force Platform Type` in `MirraWebConfiguration` takes priority over the parameter.
 - Editor: the values come from `EditorConfiguration` in the Toolkit.
-- Configurations without platform info, such as `GooglePlay`: `Current` is `Localhost`, `Deployment` is `Unknown`, `AppId` is `null`.
+- Store configurations without their own platform module, such as `GooglePlay` and `AppleAppStore`: `Current` is the store, such as `GooglePlay`.
+- In these store configurations `AppId` is the package name or bundle ID from `Application.identifier`, and `Deployment` is `Unknown`.
+- `UnityEngine` and `Fallback` configurations: `Current` is `Localhost`, `Deployment` is `Unknown`, `AppId` is `null`.
 - Where the platform has no share or rating window, `ShareGame` and `RateGame` do nothing.
 
 ### Important

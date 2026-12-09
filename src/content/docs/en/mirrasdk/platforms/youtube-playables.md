@@ -26,7 +26,7 @@ Check: the bottom line of the Toolkit shows `WebGL` and `YouTubePlayablesConfigu
 Build for WebGL as usual. During the build MirraSDK does three things:
 
 1. Sets the template field `YOUTUBE_PLAYABLES` to `true` for this build only.
-2. Sets `Compression Format` to `Disabled`.
+2. Sets `Compression Format` to `Disabled` for this build only.
 3. After the build, packs every `.data` and `.wasm` file into a `.zip` file and deletes the original.
 
 Check: in the build output folder, the `Build` folder has `.data.zip` and `.wasm.zip` files. The Console shows `[YouTubePlayables] SUCCESS`.
@@ -36,5 +36,4 @@ Check: in the build output folder, the `Build` folder has `.data.zip` and `.wasm
 1. Never change `YOUTUBE_PLAYABLES` by hand. MirraSDK sets it to `true` for this configuration and to `false` for every other WebGL build.
 2. With another template MirraSDK cannot turn on YouTube mode, and the game can play sound during the preroll ad.
 3. With another template, the browser console also shows a `[YouTubePlayables]` message that asks for DreamsTemplate.
-4. `Compression Format` stays `Disabled` after the build. Change it back if your other builds need compression.
-5. With Unity 6.6 progressive asset loading there is no single `.data` file. MirraSDK zips every data file of the build the same way.
+4. With Unity 6.6 progressive asset loading there is no single `.data` file. MirraSDK zips every data file of the build the same way.

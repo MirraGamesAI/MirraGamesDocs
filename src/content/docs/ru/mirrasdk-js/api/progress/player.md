@@ -40,8 +40,9 @@ function onLoginClick() {
 
 1. Яндекс Игры и CrazyGames открывают собственное окно входа.
 2. Если игрок уже вошел, `invokeLogin` сразу вызывает `onSuccess`.
-3. На fallback-платформе, например на локальном хосте, все поля игрока - пустые строки. `invokeLogin` вызывает `onError` с `login not available`, а затем все равно вызывает `onSuccess`, и `isLoggedIn` становится `true`. Считайте вход неудачным, если сработал `onError`.
-4. На CrazyGames `uniqueId` содержит токен пользователя только с настройкой `crazyGames.getUserToken`.
+3. На fallback-платформе, например на локальном хосте, все поля игрока - пустые строки. `invokeLogin` передает в `onError` ошибку `login not available`, а `isLoggedIn` остается `false`.
+4. У Lagged, OK и VK нет окна входа. Там `invokeLogin` вызывает `onError`, если игрок еще не вошел.
+5. На CrazyGames `uniqueId` содержит токен пользователя только с настройкой `crazyGames.getUserToken`.
 
 ### Важно
 

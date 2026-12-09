@@ -68,15 +68,14 @@ public class PaymentsExample : MonoBehaviour {
 
 ### Platform notes
 
-- `MirraWebConfiguration`: a successful `Purchase` records the delivery itself. Do not call `SupplyProduct` in `onSuccess`.
-- `MirraWebConfiguration`: the purchase list loads at start and on `RestorePurchases`. `IsAlreadyPurchased` sees a new purchase only after the next `RestorePurchases`.
+- `MirraWebConfiguration` and the Editor: a successful `Purchase` records the delivery itself. Do not call `SupplyProduct` in `onSuccess`.
+- `MirraWebConfiguration`: the purchase list loads at start and on `RestorePurchases`. A successful `Purchase` adds the product before `onSuccess` runs, so `IsAlreadyPurchased` sees it at once.
 - CrazyGames: `IsPaymentsAvailable` is `false`. Hide the buy buttons and offer the items another way.
 - VK and OK: payments work only with `MirraHub` in `Extra Args` of the `VK` or `OK` group in `MirraWebConfiguration`. Without it, `IsPaymentsAvailable` is `true`, but `Purchase` calls `onError`. The setting also moves saves to the MirraHub cloud.
 - Configurations without payments, such as `GooglePlay`: `IsPaymentsAvailable` is `true`, but `Purchase` calls `onError`.
 - In these configurations `GetProductData` returns `null` and `RestorePurchases` passes `null`.
 - Web portals without payments, such as Poki: `IsPaymentsAvailable` is `true`, `Purchase` calls `onError` and the product price is `-1`.
-- Editor: a test purchase window opens. `Success with Supply` calls `onSuccess`, and `Close` calls `onError`.
-- Editor: `Success with Supply` does not record the delivery, so the next Play Mode restores the product once more.
+- Editor: a test purchase window opens. `Success with Supply` calls `onSuccess` and records the delivery, and `Close` calls `onError`.
 - Editor: `Success without Supply` imitates a lost delivery. Restart Play Mode to restore it.
 
 ### Important

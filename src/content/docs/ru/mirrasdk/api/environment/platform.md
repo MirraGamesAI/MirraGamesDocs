@@ -56,7 +56,9 @@ http://localhost:8080/?mirraPlatform=CrazyGames
 - На любом другом хосте параметр игнорируется, поэтому ту же сборку можно загружать без изменений.
 - `Force Platform Type` в `MirraWebConfiguration` имеет приоритет над параметром.
 - Редактор: значения берутся из `EditorConfiguration` в Toolkit.
-- Конфигурации без данных о площадке, например `GooglePlay`: `Current` равно `Localhost`, `Deployment` равно `Unknown`, `AppId` равно `null`.
+- Конфигурации магазинов без своего модуля площадки, например `GooglePlay` и `AppleAppStore`: `Current` равно магазину, например `GooglePlay`.
+- В этих конфигурациях магазинов `AppId` равно имени пакета или bundle ID из `Application.identifier`, а `Deployment` равно `Unknown`.
+- Конфигурации `UnityEngine` и `Fallback`: `Current` равно `Localhost`, `Deployment` равно `Unknown`, `AppId` равно `null`.
 - Если у площадки нет окна, где игрок может поделиться игрой или оценить ее, `ShareGame` и `RateGame` ничего не делают.
 
 ### Важно

@@ -40,8 +40,9 @@ function onLoginClick() {
 
 1. Yandex Games and CrazyGames open their own login window.
 2. When the player is already logged in, `invokeLogin` calls `onSuccess` at once.
-3. On the fallback platform, such as a local host, all player fields are empty strings. `invokeLogin` calls `onError` with `login not available`, then still calls `onSuccess` and sets `isLoggedIn` to `true`. Treat the login as failed when `onError` ran.
-4. On CrazyGames, `uniqueId` holds the user token only with the `crazyGames.getUserToken` setting.
+3. On the fallback platform, such as a local host, all player fields are empty strings. `invokeLogin` calls `onError` with a `login not available` error, and `isLoggedIn` stays `false`.
+4. Lagged, OK and VK have no login window. There `invokeLogin` calls `onError` when the player is not logged in yet.
+5. On CrazyGames, `uniqueId` holds the user token only with the `crazyGames.getUserToken` setting.
 
 ### Important
 
