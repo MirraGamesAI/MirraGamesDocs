@@ -26,7 +26,7 @@ startGame();
 
 | Setting | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `framework.forcePlatformType` | `string` | `''` | Uses this `PlatformType` name instead of detection, in any letter case. An empty or unknown name keeps detection. |
+| `framework.forcePlatformType` | `string` | `''` | Uses this `PlatformType` name instead of detection, in any letter case. An empty or unknown name, or `Unknown`, keeps detection. |
 
 ### logger
 

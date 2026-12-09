@@ -37,10 +37,10 @@ public class LanguageExample : MonoBehaviour {
 
 ### Platform notes
 
-- `MirraWebConfiguration`: Yandex Games, GamePix, CrazyGames, WelwiseGames and YouTube Playables report the language. Other portals use the browser language.
+- `MirraWebConfiguration`: Yandex Games, GamePix, CrazyGames and YouTube Playables report the language. Other portals, except VK and OK, use the browser language.
 - VK and OK: the language is always `Russian`.
 - Browser language and CrazyGames: Belarusian, Kazakh and Uzbek (`be`, `kk`, `uz`) return `Russian`.
-- Yandex Games, GamePix, WelwiseGames and YouTube Playables: `be`, `kk` and `uz` return `English`.
+- Yandex Games, GamePix and YouTube Playables: `be`, `kk` and `uz` return `English`.
 - `MirraWebConfiguration`: any other language outside the list returns `English`.
 - CrazyGames: the language comes from the CrazyGames locale, never from the browser. Without a locale it is `English`.
 - Android and iOS: the device language decides.

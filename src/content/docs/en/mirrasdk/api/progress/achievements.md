@@ -19,7 +19,7 @@ public class AchievementsExample : MonoBehaviour {
     private void Start() {
         MirraSDK.WaitForProviders(() => {
             MirraSDK.Achievements.GetLeaderboard("best_score", (leaderboard) => {
-                // The leaderboard is null where leaderboards are not supported
+                // The leaderboard is null in the Editor and in configurations without achievements
                 if (leaderboard == null) return;
                 foreach (PlayerScore player in leaderboard.players) {
                     Debug.Log($"{player.position}. {player.displayName}: {player.score}");

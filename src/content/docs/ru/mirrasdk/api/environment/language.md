@@ -37,10 +37,10 @@ public class LanguageExample : MonoBehaviour {
 
 ### Особенности платформ
 
-- `MirraWebConfiguration`: язык сообщают Яндекс Игры, GamePix, CrazyGames, WelwiseGames и YouTube Playables. На других площадках используется язык браузера.
+- `MirraWebConfiguration`: язык сообщают Яндекс Игры, GamePix, CrazyGames и YouTube Playables. На других площадках, кроме VK и OK, используется язык браузера.
 - VK и OK: язык всегда `Russian`.
 - Язык браузера и CrazyGames: белорусский, казахский и узбекский (`be`, `kk`, `uz`) возвращают `Russian`.
-- Яндекс Игры, GamePix, WelwiseGames и YouTube Playables: `be`, `kk` и `uz` возвращают `English`.
+- Яндекс Игры, GamePix и YouTube Playables: `be`, `kk` и `uz` возвращают `English`.
 - `MirraWebConfiguration`: любой другой язык не из списка возвращает `English`.
 - CrazyGames: язык берется из локали, которую сообщает CrazyGames, и никогда из браузера. Без локали он равен `English`.
 - Android и iOS: используется язык устройства.

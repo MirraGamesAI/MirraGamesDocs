@@ -44,7 +44,7 @@ Read the pages below in order.
 
 ### Analytics and experiments
 
-- [Analytics](api/insights/analytics/): loading, gameplay and custom events.
+- [Analytics](api/insights/analytics/): loading and gameplay events.
 - [Flags](api/insights/flags/): remote settings and experiment values.
 
 ### Platforms

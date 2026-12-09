@@ -11,9 +11,9 @@ mirraSDK.js выбирает одну платформу при запуске �
 
 SDK выполняет эти шаги по порядку:
 
-1. Настройка: если `framework.forcePlatformType` совпадает со значением `PlatformType` в любом регистре, берется эта платформа. Определение пропускается.
+1. Настройка: если `framework.forcePlatformType` в любом регистре совпадает со значением `PlatformType`, кроме `Unknown`, берется эта платформа. Определение пропускается.
 2. Флаг YouTube Playables: если `window.ytgame.IN_PLAYABLES_ENV` равен `true`, платформа - `YouTubePlayables`.
-3. Локальная подмена: на локальном хосте параметр запроса `mirraPlatform` со значением `PlatformType` выбирает эту платформу.
+3. Локальная подмена: на локальном хосте параметр запроса `mirraPlatform` со значением `PlatformType`, кроме `Unknown`, выбирает эту платформу.
 4. Referrer: хост `document.referrer` сверяется с таблицей хостов ниже.
 5. Адрес страницы: хост `window.location.href` сверяется с той же таблицей.
 6. Глобальные объекты VK Bridge: если адрес страницы ни с чем не совпал, SDK ищет `window.vkBridge`, `window.vkConnect` или `window.bridge`. Если найден любой из них, платформой по адресу страницы считается `VK`.

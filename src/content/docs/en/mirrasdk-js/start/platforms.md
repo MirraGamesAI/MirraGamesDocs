@@ -11,9 +11,9 @@ mirraSDK.js picks one platform at startup and loads its providers. `sdk.platform
 
 The SDK runs these steps in order:
 
-1. Setting: if `framework.forcePlatformType` matches a `PlatformType` value in any letter case, that platform is used. Detection is skipped.
+1. Setting: if `framework.forcePlatformType` matches a `PlatformType` value other than `Unknown`, in any letter case, that platform is used. Detection is skipped.
 2. YouTube Playables flag: if `window.ytgame.IN_PLAYABLES_ENV` is `true`, the platform is `YouTubePlayables`.
-3. Local override: on a local host, a `mirraPlatform` query parameter with a `PlatformType` value selects that platform.
+3. Local override: on a local host, a `mirraPlatform` query parameter with a `PlatformType` value other than `Unknown` selects that platform.
 4. Referrer: the host of `document.referrer` is checked against the host table below.
 5. Location: the host of `window.location.href` is checked against the same table.
 6. VK bridge globals: if the location matched nothing, the page is checked for `window.vkBridge`, `window.vkConnect` or `window.bridge`. If any of them exists, the location platform is `VK`.

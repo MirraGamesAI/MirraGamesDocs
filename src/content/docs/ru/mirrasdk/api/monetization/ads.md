@@ -43,11 +43,11 @@ public class AdsExample : MonoBehaviour {
 
 | Имя | Тип | Что делает |
 | --- | --- | --- |
-| `IsBannerAvailable` | `bool` | `true`, если площадка поддерживает баннеры. |
+| `IsBannerAvailable` | `bool` | `true`, если MirraSDK отмечает баннеры на площадке как поддерживаемые. |
 | `IsBannerReady` | `bool` | `true`, если баннер готов к показу. |
 | `IsBannerVisible` | `bool` | `true`, пока баннер на экране. |
 | `InvokeBanner()` | `void` | Показывает баннер. |
-| `RefreshBanner()` | `void` | Загружает в баннер новое содержимое. |
+| `RefreshBanner()` | `void` | В этой версии не поддерживается: новый баннер не загружается. |
 | `DisableBanner()` | `void` | Скрывает баннер. |
 | `IsInterstitialAvailable` | `bool` | `true`, если площадка поддерживает межстраничную рекламу. |
 | `IsInterstitialReady` | `bool` | `true`, если межстраничная реклама готова к показу. |
@@ -64,6 +64,7 @@ public class AdsExample : MonoBehaviour {
 
 ### Особенности платформ
 
+- `MirraWebConfiguration`: `IsBannerAvailable` равно `true` только на Яндекс Играх. На VK и OK баннеры работают, но значение остается `false`, поэтому вызывайте там `InvokeBanner()` без проверки.
 - GameDistribution требует преролл: одну межстраничную рекламу до начала игры.
 - GameDistribution: показывайте преролл один раз, когда игрок нажимает кнопку запуска игры, например Play. Не показывайте его при загрузке.
 - GameDistribution: отключайте эту кнопку после первого нажатия. Повторный запрос рекламы, пока первый не завершен, сразу закрывается с `false`.

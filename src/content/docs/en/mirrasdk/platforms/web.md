@@ -39,6 +39,8 @@ MirraSDK finds these portals by itself. They need no add-on module.
 
 On a site outside the table, fallback modules run. Saves then go to the browser `localStorage`, and ads and payments are unavailable.
 
+On WelwiseGames the portal provider fails at startup in this version, so fallback modules run there too.
+
 ### How MirraSDK finds the portal
 
 MirraSDK checks these in order and stops at the first match:

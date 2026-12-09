@@ -44,7 +44,7 @@ MirraSDK уже загружает SDK площадки. Удалите друг
 
 `SetInt`, `SetFloat`, `SetBool`, `SetString` и `SetObject` в `MirraSDK.Data` принимают `important`, по умолчанию `true`. С `important: false` значение меняется в памяти, но MirraSDK пока его не сохраняет.
 
-Такое значение сохранится только при следующем `MirraSDK.Data.Save()` или следующем изменении с `important: true`. Вызывайте `Save()` после группы таких изменений:
+Такое значение сохранится при следующем `MirraSDK.Data.Save()` или следующем изменении с `important: true`. Вызывайте `Save()` после группы таких изменений:
 
 ```csharp
 MirraSDK.Data.SetInt("coins", coins, important: false);

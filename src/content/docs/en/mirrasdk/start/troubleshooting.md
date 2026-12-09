@@ -44,7 +44,7 @@ If you edit the `.asmdef` file in a text editor instead, add both names to `refe
 
 `SetInt`, `SetFloat`, `SetBool`, `SetString` and `SetObject` of `MirraSDK.Data` take `important`, which is `true` by default. With `important: false` the value changes in memory, but MirraSDK does not save it yet.
 
-Such a value is stored only with the next `MirraSDK.Data.Save()` or the next change with `important: true`. Call `Save()` after a group of such changes:
+Such a value is stored with the next `MirraSDK.Data.Save()` or the next change with `important: true`. Call `Save()` after a group of such changes:
 
 ```csharp
 MirraSDK.Data.SetInt("coins", coins, important: false);

@@ -43,11 +43,11 @@ public class AdsExample : MonoBehaviour {
 
 | Member | Type | What it does |
 | --- | --- | --- |
-| `IsBannerAvailable` | `bool` | `true` when the platform supports banners. |
+| `IsBannerAvailable` | `bool` | `true` when MirraSDK marks banners as supported on the platform. |
 | `IsBannerReady` | `bool` | `true` when a banner is ready to show. |
 | `IsBannerVisible` | `bool` | `true` while a banner is on screen. |
 | `InvokeBanner()` | `void` | Shows the banner. |
-| `RefreshBanner()` | `void` | Loads new content into the banner. |
+| `RefreshBanner()` | `void` | Not supported in this version: it loads no new banner. |
 | `DisableBanner()` | `void` | Hides the banner. |
 | `IsInterstitialAvailable` | `bool` | `true` when the platform supports interstitial ads. |
 | `IsInterstitialReady` | `bool` | `true` when an interstitial ad is ready to show. |
@@ -64,6 +64,7 @@ public class AdsExample : MonoBehaviour {
 
 ### Platform notes
 
+- `MirraWebConfiguration`: `IsBannerAvailable` is `true` only on Yandex Games. VK and OK show banners but keep it `false`, so call `InvokeBanner()` there without the check.
 - GameDistribution requires a preroll: one interstitial ad before the player starts playing.
 - GameDistribution: show the preroll once, when the player clicks the button that starts the game, such as Play. Never show it on load.
 - GameDistribution: disable that button after the first click. A second ad request while one is pending closes at once with `false`.
