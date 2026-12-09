@@ -201,3 +201,48 @@
 .sl-markdown-content .starlight-aside {
   border-radius: 0 0.625rem 0.625rem 0;
 }
+
+/* Interactive checklists (checklist: true pages, enabled by ChecklistProgress) */
+:root:has(checklist-progress) {
+  scroll-padding-top: calc(6rem + var(--sl-nav-height) + var(--sl-mobile-toc-height));
+}
+
+.sl-markdown-content ul:has(> .checklist-item) {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.sl-markdown-content .checklist-item > input[type='checkbox'] {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-inline-end: 0.25rem;
+  vertical-align: -0.2em;
+  accent-color: hsl(230, 100%, 58%);
+  cursor: pointer;
+}
+
+.sl-markdown-content .checklist-item > label {
+  cursor: pointer;
+}
+
+.sl-markdown-content .checklist-item.is-done {
+  color: var(--sl-color-gray-3);
+}
+
+.sl-markdown-content .checklist-section-count {
+  display: inline-block;
+  margin-inline-start: 0.625rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  vertical-align: 0.25em;
+}
+
+.sl-markdown-content .checklist-section-count.is-complete {
+  background: var(--sl-color-green-low);
+  color: var(--sl-color-green-high);
+}

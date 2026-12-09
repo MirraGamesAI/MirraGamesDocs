@@ -90,6 +90,7 @@ export default defineConfig({
       customCss: ['@fontsource-variable/inter', './src/styles/theme.css'],
       components: {
         Header: './src/components/Header.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
         Hero: './src/components/Hero.astro',
       },
       plugins: [

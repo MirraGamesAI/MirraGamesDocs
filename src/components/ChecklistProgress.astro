@@ -1,0 +1,224 @@
+---
+// Makes a checklist page interactive: enables its task checkboxes, keeps each item's state in
+// localStorage (`mirragames-docs:checklist:<checklist>:<item id>`, shared by every language because
+// item ids such as `A1` match across translations), and shows sticky overall progress, a count per
+// `##` section and a Reset button.
+const { id } = Astro.locals.starlightRoute;
+const checklist = id.split('/').at(-1);
+const t = Astro.locals.t;
+---
+
+<checklist-progress
+  class="not-content"
+  data-checklist={checklist}
+  data-done-label={t('checklist.progress')}
+  data-confirm={t('checklist.resetConfirm')}
+>
+  <p class="count" aria-live="polite"><span data-count>0 / 0</span> {t('checklist.progress')}</p>
+  <button type="button" data-reset>{t('checklist.reset')}</button>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-label={t('checklist.progress')}>
+    <div class="fill"></div>
+  </div>
+</checklist-progress>
+
+<script>
+  const itemLabel = /^([A-Z]+\d+)\.$/;
+
+  type Item = { id: string; checkbox: HTMLInputElement; row: HTMLLIElement };
+  type Section = { heading: Element; badge: HTMLSpanElement; items: Item[] };
+
+  function readState(key: string): boolean {
+    try {
+      return localStorage.getItem(key) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function writeState(key: string, done: boolean): void {
+    try {
+      if (done) localStorage.setItem(key, '1');
+      else localStorage.removeItem(key);
+    } catch {
+      // Storage unavailable (private mode or blocked): progress lasts for this page view only.
+    }
+  }
+
+  class ChecklistProgress extends HTMLElement {
+    #prefix = '';
+    #items: Item[] = [];
+    #sections: Section[] = [];
+
+    connectedCallback(): void {
+      this.#prefix = `mirragames-docs:checklist:${this.dataset.checklist}:`;
+      this.#collect();
+      this.#load();
+      this.querySelector('[data-reset]')?.addEventListener('click', () => this.#reset());
+      window.addEventListener('storage', (event) => {
+        if (event.key === null || event.key.startsWith(this.#prefix)) this.#load();
+      });
+    }
+
+    // Walks the page in order: each `##` heading opens a section, each labelled task item joins it.
+    #collect(): void {
+      const content = this.parentElement?.querySelector('.sl-markdown-content');
+      if (!content) return;
+      let section: Section | undefined;
+      for (const node of content.children) {
+        if (node.matches('.sl-heading-wrapper.level-h2')) {
+          const badge = document.createElement('span');
+          badge.className = 'checklist-section-count';
+          section = { heading: node, badge, items: [] };
+          this.#sections.push(section);
+          continue;
+        }
+        for (const row of node.querySelectorAll<HTMLLIElement>('li.task-list-item')) {
+          const checkbox = row.querySelector<HTMLInputElement>(':scope > input[type="checkbox"]');
+          const label = row.querySelector(':scope > strong');
+          const id = label?.textContent?.trim().match(itemLabel)?.[1];
+          if (!checkbox || !label || !id) continue;
+
+          const text = [...row.childNodes]
+            .filter((child) => !(child instanceof HTMLUListElement || child instanceof HTMLOListElement))
+            .map((child) => child.textContent)
+            .join('')
+            .replace(/\s+/g, ' ')
+            .trim();
+          checkbox.disabled = false;
+          checkbox.id = `checklist-item-${id}`;
+          checkbox.setAttribute('aria-label', text);
+          const labelElement = document.createElement('label');
+          labelElement.htmlFor = checkbox.id;
+          label.replaceWith(labelElement);
+          labelElement.append(label);
+          row.classList.add('checklist-item');
+
+          const item = { id, checkbox, row };
+          checkbox.addEventListener('change', () => {
+            writeState(this.#prefix + id, checkbox.checked);
+            this.#render();
+          });
+          this.#items.push(item);
+          section?.items.push(item);
+        }
+      }
+      // Sections without items (such as Sources) get no count.
+      this.#sections = this.#sections.filter((candidate) => candidate.items.length > 0);
+      for (const { heading, badge } of this.#sections) heading.append(badge);
+    }
+
+    #load(): void {
+      for (const item of this.#items) item.checkbox.checked = readState(this.#prefix + item.id);
+      this.#render();
+    }
+
+    #render(): void {
+      const count = (items: Item[]) => items.filter((item) => item.checkbox.checked).length;
+      for (const item of this.#items) item.row.classList.toggle('is-done', item.checkbox.checked);
+      for (const section of this.#sections) {
+        const done = count(section.items);
+        section.badge.textContent = `${done} / ${section.items.length}`;
+        section.badge.classList.toggle('is-complete', done === section.items.length);
+      }
+
+      const done = count(this.#items);
+      const total = this.#items.length;
+      const text = `${done} / ${total}`;
+      const counter = this.querySelector('[data-count]');
+      if (counter) counter.textContent = text;
+      const bar = this.querySelector<HTMLElement>('.bar');
+      if (bar) {
+        bar.setAttribute('aria-valuemax', String(total));
+        bar.setAttribute('aria-valuenow', String(done));
+        bar.setAttribute('aria-valuetext', `${text} ${this.dataset.doneLabel}`);
+        bar.style.setProperty('--progress', total ? `${(done / total) * 100}%` : '0%');
+      }
+    }
+
+    #reset(): void {
+      if (!window.confirm(this.dataset.confirm)) return;
+      try {
+        for (const key of Object.keys(localStorage)) {
+          if (key.startsWith(this.#prefix)) localStorage.removeItem(key);
+        }
+      } catch {
+        // Storage unavailable: clearing the boxes below is all there is to do.
+      }
+      for (const item of this.#items) item.checkbox.checked = false;
+      this.#render();
+    }
+  }
+
+  customElements.define('checklist-progress', ChecklistProgress);
+</script>
+
+<style>
+  checklist-progress {
+    position: sticky;
+    top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) + 0.5rem);
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem 0.875rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.75rem;
+    background: var(--sl-color-bg);
+    /* The first shadow paints the gap above the bar with the page background, so scrolled text never peeks through. */
+    box-shadow:
+      0 -0.75rem 0 0 var(--sl-color-bg),
+      var(--sl-shadow-md);
+  }
+
+  .count {
+    margin: 0;
+    color: var(--sl-color-white);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sl-color-gray-2);
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    cursor: pointer;
+  }
+
+  button:hover {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-white);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  .bar {
+    grid-column: 1 / -1;
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--sl-color-gray-6);
+  }
+
+  .fill {
+    width: var(--progress, 0%);
+    height: 100%;
+    border-radius: inherit;
+    background: hsl(230, 100%, 58%);
+    transition: width 0.2s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fill {
+      transition: none;
+    }
+  }
+</style>
