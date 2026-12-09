@@ -82,6 +82,10 @@ export default defineConfig({
       editLink: { baseUrl: `${repository}/edit/main/` },
       lastUpdated: true,
       customCss: ['@fontsource-variable/inter', './src/styles/theme.css'],
+      components: {
+        Header: './src/components/Header.astro',
+        Hero: './src/components/Hero.astro',
+      },
       plugins: [
         starlightSidebarTopics(topics),
         starlightLlmsTxt({

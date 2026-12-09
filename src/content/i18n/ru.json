@@ -1,5 +1,6 @@
 {
   "checklist.progress": "готово",
   "checklist.reset": "Сбросить прогресс",
-  "checklist.resetConfirm": "Снять все отметки в этом чеклисте?"
+  "checklist.resetConfirm": "Снять все отметки в этом чеклисте?",
+  "home.products": "Продукты"
 }

@@ -26,6 +26,7 @@ export const collections = {
     loader: i18nLoader(),
     schema: i18nSchema({
       extend: z.object({
+        'home.products': z.string().optional(),
         'checklist.progress': z.string().optional(),
         'checklist.reset': z.string().optional(),
         'checklist.resetConfirm': z.string().optional(),
