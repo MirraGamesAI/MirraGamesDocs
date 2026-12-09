@@ -85,6 +85,8 @@ const t = Astro.locals.t;
             .replace(/\s+/g, ' ')
             .trim();
           checkbox.disabled = false;
+          // localStorage is the only source of truth: stop the browser restoring old states on Back.
+          checkbox.autocomplete = 'off';
           checkbox.id = `checklist-item-${id}`;
           checkbox.setAttribute('aria-label', text);
           const labelElement = document.createElement('label');
