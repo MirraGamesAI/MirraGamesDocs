@@ -34,4 +34,11 @@ const { hasSidebar } = Astro.locals.starlightRoute;
   .mobile-language {
     flex: none;
   }
+
+  /* Icon only: the select keeps just its padding for the translate icon and the caret, so the
+     site title keeps its room. The language names stay in the options and the accessible label. */
+  .mobile-language :global(select) {
+    width: 3.625rem;
+    color: transparent;
+  }
 </style>
