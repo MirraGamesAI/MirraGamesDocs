@@ -1,8 +1,37 @@
 ---
-title: dreams-template
-description: Placeholder until its content task.
+title: DreamsTemplate
+description: Что умеет WebGL-шаблон DreamsTemplate и как установить его в Unity.
 sidebar:
   order: 0
 ---
 
-Этот раздел готовится.
+DreamsTemplate - это WebGL-шаблон Unity для веб-площадок и YouTube Playables. Он работает с Unity 2022.3 и Unity 6 (6.0, 6.3 и 6.6). Для Playgama используйте шаблон `Bridge` от Playgama.
+
+1. Спокойный экран загрузки: логотип Dreams и полоса загрузки, которая никогда не выглядит зависшей.
+2. Правила страницы: без прокрутки, масштабирования, выделения текста и всплывающих окон, в окне игры и вокруг него.
+3. Раскладка следует за каждым изменением размера и поворотом в том же кадре.
+4. Режимы YouTube Playables и CrazyGames, по одному полю на каждый.
+5. Необязательная движущаяся сцена из двух картинок за загрузчиком.
+
+### Установка
+
+1. Скачайте zip-архив `dreams-template-webgl` из [последнего релиза](https://github.com/MirraGamesAI/DreamsTemplateWebGL/releases/latest).
+2. В файловом менеджере откройте папку проекта Unity и создайте папку `Assets/WebGLTemplates/DreamsTemplate`.
+3. Распакуйте архив прямо в эту папку, чтобы `index.html` лежал сразу в `DreamsTemplate`. Вернитесь в Unity и дождитесь импорта.
+4. Откройте `Edit > Project Settings > Player`, выберите вкладку `WebGL` и раскройте `Resolution and Presentation`.
+5. В списке `WebGL Template` выберите `DreamsTemplate`.
+6. Соберите и запустите игру для WebGL как обычно.
+
+Проверка: при запуске игры видны логотип Dreams и полоса загрузки.
+
+Поля под списком шаблонов необязательны. Пустые поля сохраняют значения по умолчанию.
+
+С MirraSDK не меняйте `YOUTUBE_PLAYABLES` вручную. MirraSDK включает его для сборок с `YouTubePlayablesConfiguration` и выключает для всех остальных WebGL-сборок.
+
+Если проект использует другой WebGL-шаблон, следуйте руководству "Обновление до MirraSDK 5.2.9" в разделе MirraSDK для Unity. В нем перечислены папки старых шаблонов, которые нужно удалить.
+
+### Руководства
+
+- [Руководство](usage/): экран загрузки, YouTube Playables, CrazyGames и правила страницы.
+- [Переменные шаблона](variables/): каждое поле, его значение по умолчанию и что оно меняет.
+- [Параллакс-фон](parallax/): движущийся фон и передний план за загрузчиком.
