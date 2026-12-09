@@ -1,8 +1,8 @@
 ---
 // Makes a checklist page interactive: enables its task checkboxes, keeps each item's state in
 // localStorage (`mirragames-docs:checklist:<checklist>:<item id>`, shared by every language because
-// item ids such as `A1` match across translations), and shows sticky overall progress, a count per
-// `##` section and a Reset button.
+// item ids such as `A1` match across translations), and shows overall progress pinned to the
+// bottom of the screen, a count per `##` section and a Reset button.
 const { id } = Astro.locals.starlightRoute;
 const checklist = id.split('/').at(-1);
 const t = Astro.locals.t;
@@ -157,20 +157,21 @@ const t = Astro.locals.t;
 <style>
   checklist-progress {
     position: sticky;
-    top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) + 0.5rem);
+    bottom: 0.5rem;
     z-index: 2;
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 0.5rem 1rem;
-    margin-bottom: 1.5rem;
+    margin-top: 1.5rem;
     padding: 0.75rem 1rem 0.875rem;
     border: 1px solid var(--sl-color-hairline-light);
     border-radius: 0.75rem;
     background: var(--sl-color-bg);
-    /* The first shadow paints the gap above the bar with the page background, so scrolled text never peeks through. */
+    /* Pinned to the bottom so it never covers headings or the band the table of contents tracks.
+       The first shadow paints the gap below the bar with the page background. */
     box-shadow:
-      0 -0.75rem 0 0 var(--sl-color-bg),
+      0 0.75rem 0 0 var(--sl-color-bg),
       var(--sl-shadow-md);
   }
 

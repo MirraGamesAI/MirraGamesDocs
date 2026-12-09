@@ -203,8 +203,9 @@
 }
 
 /* Interactive checklists (checklist: true pages, enabled by ChecklistProgress) */
+/* Keyboard focus scrolls items clear of the progress bar pinned to the bottom. */
 :root:has(checklist-progress) {
-  scroll-padding-top: calc(6rem + var(--sl-nav-height) + var(--sl-mobile-toc-height));
+  scroll-padding-bottom: 6rem;
 }
 
 .sl-markdown-content ul:has(> .checklist-item) {

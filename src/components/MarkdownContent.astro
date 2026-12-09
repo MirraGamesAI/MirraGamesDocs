@@ -1,10 +1,11 @@
 ---
 // Starlight page content plus the checklist progress bar on pages with `checklist: true`.
+// The bar comes after the content so it can stay pinned to the bottom of the screen.
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import ChecklistProgress from './ChecklistProgress.astro';
 
 const { entry } = Astro.locals.starlightRoute;
 ---
 
-{entry.data.checklist && <ChecklistProgress />}
 <Default><slot /></Default>
+{entry.data.checklist && <ChecklistProgress />}
