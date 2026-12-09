@@ -125,7 +125,8 @@ function rewriteLinks(text, context) {
         if (!linked) return `[${label}](https://github.com/${owner}/${context.repository}/blob/${context.tag}/${sourcePath}${hash})`;
         const from = sitePath(context.locale, context.page.page);
         const to = sitePath(context.locale, linked.page);
-        const relativeLink = `${posix.relative(from, to)}/${hash}`;
+        // A link to the page itself becomes ./ so it stays under the site base.
+        const relativeLink = `${posix.relative(from, to) || '.'}/${hash}`;
         const linkLabel = label === posix.basename(path) ? linked.title?.[context.locale] ?? label : label;
         return `[${linkLabel}](${relativeLink})`;
       });
