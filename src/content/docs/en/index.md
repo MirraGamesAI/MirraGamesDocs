@@ -1,0 +1,35 @@
+---
+title: Home
+description: Guides and API reference for MirraSDK, mirraSDK.js, DreamsTemplate and the publishing checklists.
+template: splash
+hero:
+  title: MirraGames Docs
+  tagline: Publish Unity and HTML5 games on web portals and mobile stores with one SDK.
+  actions:
+    - text: Install MirraSDK
+      link: mirrasdk/start/install/
+      icon: right-arrow
+products:
+  - title: MirraSDK for Unity
+    description: One API for ads, purchases, saves and more on every platform.
+    link: mirrasdk/
+    icon: seti:c-sharp
+  - title: mirraSDK.js
+    description: The same API for HTML5 games made without Unity.
+    link: mirrasdk-js/
+    icon: seti:javascript
+  - title: DreamsTemplate
+    description: The loading screen and page rules for Unity WebGL builds.
+    link: dreams-template/
+    icon: seti:html
+  - title: Publishing checklists
+    description: Every check a build must pass before release, for web and mobile.
+    link: checklists/webgl/
+    icon: approve-check
+---
+
+### Which one do I need
+
+1. A Unity game: install MirraSDK for Unity, and use DreamsTemplate for WebGL builds.
+2. An HTML5 game without Unity: use mirraSDK.js.
+3. A build ready to send: go through the publishing checklist for its platform first.
