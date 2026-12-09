@@ -1,0 +1,44 @@
+---
+// Starlight header plus a compact language switch on phones for pages without a sidebar (the home page),
+// which have no mobile menu and therefore no other way to change language.
+import Default from '@astrojs/starlight/components/Header.astro';
+import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="header-with-language">
+  <Default />
+  {
+    !hasSidebar && (
+      <div class="mobile-language md:sl-hidden print:hidden">
+        <LanguageSelect />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .header-with-language {
+    display: flex;
+    align-items: center;
+    gap: var(--sl-nav-gap);
+    height: 100%;
+  }
+
+  .header-with-language > :global(.header) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mobile-language {
+    flex: none;
+  }
+
+  /* Icon only: the select keeps just its padding for the translate icon and the caret, so the
+     site title keeps its room. The language names stay in the options and the accessible label. */
+  .mobile-language :global(select) {
+    width: 3.625rem;
+    color: transparent;
+  }
+</style>

@@ -8,7 +8,6 @@ src/content/docs/*/checklists/
 src/content/docs/*/dreams-template/usage.md
 src/content/docs/*/dreams-template/variables.md
 src/content/docs/*/dreams-template/parallax.md
-public/sources/
 
 # Local environment
 .env

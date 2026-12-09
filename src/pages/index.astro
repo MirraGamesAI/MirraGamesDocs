@@ -1,0 +1,31 @@
+---
+// Root of the site: send readers to their language. The first browser language the site supports decides:
+// ru, be or kk go to /ru/; en, or no supported language at all, go to /en/.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const english = `${base}/en/`;
+const russian = `${base}/ru/`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MirraGames Docs</title>
+    <link rel="canonical" href={english} />
+    <link rel="alternate" hreflang="en" href={english} />
+    <link rel="alternate" hreflang="ru" href={russian} />
+    <script is:inline define:vars={{ english, russian }}>
+      const preferred = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+      const first = preferred.find((tag) => /^(en|ru|be|kk)\b/i.test(tag));
+      location.replace(first && /^(ru|be|kk)\b/i.test(first) ? russian : english);
+    </script>
+    <style>
+      body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+      a { margin: 0 0.75rem; font-size: 1.125rem; }
+    </style>
+  </head>
+  <body>
+    <p><a href={english}>English</a><a href={russian}>Русский</a></p>
+  </body>
+</html>
