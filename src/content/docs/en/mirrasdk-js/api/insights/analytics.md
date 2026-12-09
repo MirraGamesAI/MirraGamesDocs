@@ -38,7 +38,7 @@ sdk.analytics.gameplayStop(3);
 
 | Member | Sent to the portal on |
 | --- | --- |
-| `gameIsReady` | Yandex Games, CrazyGames, Poki, CoolMath, PlayDeck, YouTube Playables |
+| `gameIsReady` | Yandex Games, CrazyGames, Poki, CoolMath, YouTube Playables |
 | `gameplayStart` | Yandex Games, CrazyGames, Poki, CoolMath, GamePix |
 | `gameplayRestart` | CoolMath, GamePix |
 | `gameplayStop` | Yandex Games, CrazyGames, Poki, CoolMath |

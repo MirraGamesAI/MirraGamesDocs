@@ -38,7 +38,7 @@ sdk.analytics.gameplayStop(3);
 
 | Имя | Где передается площадке |
 | --- | --- |
-| `gameIsReady` | Яндекс Игры, CrazyGames, Poki, CoolMath, PlayDeck, YouTube Playables |
+| `gameIsReady` | Яндекс Игры, CrazyGames, Poki, CoolMath, YouTube Playables |
 | `gameplayStart` | Яндекс Игры, CrazyGames, Poki, CoolMath, GamePix |
 | `gameplayRestart` | CoolMath, GamePix |
 | `gameplayStop` | Яндекс Игры, CrazyGames, Poki, CoolMath |

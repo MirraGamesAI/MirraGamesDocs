@@ -26,10 +26,8 @@ MirraSDK определяет эти площадки сам. Модули-до�
 | [Lagged](https://lagged.com/) | `Lagged` |
 | LumixGames | `LumixGames` |
 | [OK](https://ok.ru/games) | `OK` |
-| [PlayDeck](https://www.playdeck.io/) | `PlayDeck` |
 | [Poki](https://poki.com/) | `Poki` |
 | [VK](https://vk.com/games) | `VK` |
-| WelwiseGames | `WelwiseGames` |
 | [WGplayground](https://www.wgplayground.com/) | `WgPlayground` |
 | [Y8](https://www.y8.com/) | `Y8` |
 | [Яндекс Игры](https://yandex.com/games/) | `YandexGames` |
@@ -38,8 +36,6 @@ MirraSDK определяет эти площадки сам. Модули-до�
 `MirraSDK.Platform.Current` возвращает `PlatformType` площадки. Для YouTube Playables собирайте игру с `YouTubePlayablesConfiguration`.
 
 На сайте не из таблицы работают резервные модули. Сохранения тогда идут в `localStorage` браузера, а реклама и покупки недоступны.
-
-На WelwiseGames провайдер площадки в этой версии падает при запуске, поэтому там тоже работают резервные модули.
 
 ### Как MirraSDK определяет площадку
 

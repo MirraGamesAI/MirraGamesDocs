@@ -47,7 +47,7 @@ public class AnalyticsExample : MonoBehaviour {
 
 ### Особенности платформ
 
-- `MirraWebConfiguration`: `GameIsReady` получают Яндекс Игры, CrazyGames, Poki, CoolMath и PlayDeck.
+- `MirraWebConfiguration`: `GameIsReady` получают Яндекс Игры, CrazyGames, Poki и CoolMath.
 - `MirraWebConfiguration`: `GameplayStart` получают Яндекс Игры, CrazyGames, Poki, CoolMath и GamePix.
 - `MirraWebConfiguration`: `GameplayStop` получают Яндекс Игры, CrazyGames, Poki и CoolMath.
 - `MirraWebConfiguration`: `GameplayRestart` получают CoolMath и GamePix.

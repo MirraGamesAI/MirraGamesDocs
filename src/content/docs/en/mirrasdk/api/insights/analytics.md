@@ -47,7 +47,7 @@ public class AnalyticsExample : MonoBehaviour {
 
 ### Platform notes
 
-- `MirraWebConfiguration`: `GameIsReady` reaches Yandex Games, CrazyGames, Poki, CoolMath and PlayDeck.
+- `MirraWebConfiguration`: `GameIsReady` reaches Yandex Games, CrazyGames, Poki and CoolMath.
 - `MirraWebConfiguration`: `GameplayStart` reaches Yandex Games, CrazyGames, Poki, CoolMath and GamePix.
 - `MirraWebConfiguration`: `GameplayStop` reaches Yandex Games, CrazyGames, Poki and CoolMath.
 - `MirraWebConfiguration`: `GameplayRestart` reaches CoolMath and GamePix.

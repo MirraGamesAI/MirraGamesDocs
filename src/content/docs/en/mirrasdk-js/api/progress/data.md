@@ -42,8 +42,7 @@ sdk.data.deleteKey('oldKey');
 
 1. Saves use the portal storage on CrazyGames, GamePix, Yandex Games, VK and YouTube Playables.
 2. With `MirraHub` in `vk.extraArgs` or `ok.extraArgs`, VK and OK save to the MirraHub cloud.
-3. On PlayDeck in this version, saved data does not load and the autosave does not run. `get` always starts with empty data. A save is written only when the page is hidden or closed, or on `flush`.
-4. Everywhere else, saves go to `localStorage` under the key `json-data`.
+3. Everywhere else, saves go to `localStorage` under the key `json-data`.
 
 ### Important
 
