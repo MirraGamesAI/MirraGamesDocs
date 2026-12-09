@@ -130,3 +130,74 @@
 [data-has-hero] .hero h1 {
   font-size: clamp(2.25rem, 6vw, 3.25rem);
 }
+
+/* Guide steps: each `### <N>. <Title>` section is a card with a number badge */
+.sl-markdown-content .guide-step {
+  margin-top: 1.25rem;
+  padding: 1rem 1rem 1.125rem;
+  border: 1px solid var(--sl-color-hairline-light);
+  border-radius: 0.875rem;
+  background: var(--sl-color-bg);
+  box-shadow: var(--sl-shadow-sm);
+}
+
+@media (min-width: 50rem) {
+  .sl-markdown-content .guide-step {
+    padding: 1.125rem 1.25rem 1.25rem;
+  }
+}
+
+.sl-markdown-content .guide-step > .sl-heading-wrapper.level-h3 {
+  margin-top: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.sl-markdown-content .guide-step__number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  margin-inline-end: 0.625rem;
+  padding: 0 0.375rem;
+  border-radius: 999px;
+  background: hsl(230, 100%, 58%);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: 0.125em;
+}
+
+/* `Check:` lines: how to tell the step worked */
+.sl-markdown-content .guide-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--sl-color-green-low) 55%, var(--sl-color-bg));
+  color: var(--sl-color-white);
+}
+
+:root[data-theme='light'] .sl-markdown-content .guide-check {
+  background: var(--sl-color-green-low);
+}
+
+.sl-markdown-content .guide-check__icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  margin-top: 0.2em;
+  color: var(--sl-color-green-high);
+}
+
+.sl-markdown-content .guide-check__label {
+  font-weight: 600;
+  color: var(--sl-color-green-high);
+}
+
+/* `### Important` asides keep Starlight's caution look, with rounded corners to match the cards */
+.sl-markdown-content .starlight-aside {
+  border-radius: 0 0.625rem 0.625rem 0;
+}

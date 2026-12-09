@@ -1,9 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { satteri } from '@astrojs/markdown-satteri';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import starlightLinksValidator from 'starlight-links-validator';
+import guideMarkup from './src/plugins/guide-markup.mjs';
 
 const repository = 'https://github.com/MirraGamesAI/MirraGamesDocs';
 
@@ -67,6 +69,10 @@ export default defineConfig({
   site: 'https://mirragamesai.github.io',
   base: '/MirraGamesDocs',
   trailingSlash: 'always',
+  markdown: {
+    // Rendered text keeps the source characters (straight quotes, plain hyphens).
+    processor: satteri({ hastPlugins: [guideMarkup], features: { smartPunctuation: false } }),
+  },
   integrations: [
     starlight({
       title: 'MirraGames Docs',
