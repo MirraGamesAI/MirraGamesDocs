@@ -1,6 +1,6 @@
 ---
 title: Install MirraSDK
-description: Add MirraSDK 5.2.9 to a Unity project and pick a build configuration.
+description: Add MirraSDK 5.2.10 to a Unity project and pick a build configuration.
 sidebar:
   order: 1
 ---
@@ -19,10 +19,10 @@ Check: a field for the git URL appears.
 Paste this address and click `Add` (Unity 6: `Install`):
 
 ```text
-https://github.com/MirraSDK/SDK5.git#5.2.9
+https://github.com/MirraSDK/SDK5.git#5.2.10
 ```
 
-Check: Package Manager lists `MirraSDK5` with version `5.2.9`.
+Check: Package Manager lists `MirraSDK5` with version `5.2.10`.
 
 ### 3. Pick a configuration
 

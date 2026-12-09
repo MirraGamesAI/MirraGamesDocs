@@ -12,7 +12,7 @@ sidebar:
 ### Требования
 
 1. Unity 2022.3.38 или более поздняя версия 2022.3 либо Unity 6 (6.0, 6.3 или 6.6).
-2. MirraSDK 5.2.9.
+2. MirraSDK 5.2.9 или новее.
 3. External Dependency Manager for Unity (`com.google.external-dependency-manager`). Он добавляет Android-библиотеки RuStore в сборку. Установите его, например, из OpenUPM.
 4. `Minimum API Level` 24 или выше в `Player Settings > Android > Other Settings`.
 5. Игра в RuStore Console с тем же именем пакета, что и у сборки.

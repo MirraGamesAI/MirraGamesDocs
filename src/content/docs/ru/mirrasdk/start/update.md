@@ -1,11 +1,11 @@
 ---
-title: Обновление до MirraSDK 5.2.9
-description: Переведите проект Unity на MirraSDK 5.2.9 и WebGL-шаблон DreamsTemplate.
+title: Обновление до MirraSDK 5.2.10
+description: Переведите проект Unity на MirraSDK 5.2.10 и WebGL-шаблон DreamsTemplate.
 sidebar:
   order: 4
 ---
 
-Переведите проект на MirraSDK 5.2.9 и DreamsTemplate. Сначала сделайте копию папки проекта, затем выполняйте шаги строго по порядку.
+Переведите проект на MirraSDK 5.2.10 и DreamsTemplate. Сначала сделайте копию папки проекта, затем выполняйте шаги строго по порядку.
 
 ### 1. Обновите MirraSDK
 
@@ -15,12 +15,12 @@ sidebar:
 Вставьте этот адрес и нажмите `Add` (Unity 6: `Install`):
 
 ```text
-https://github.com/MirraSDK/SDK5.git#5.2.9
+https://github.com/MirraSDK/SDK5.git#5.2.10
 ```
 
 Дождитесь, пока Unity закончит импорт.
 
-Проверка: в Package Manager есть пакет `MirraSDK5` версии `5.2.9`.
+Проверка: в Package Manager есть пакет `MirraSDK5` версии `5.2.10`.
 
 ### 2. Удалите старые шаблоны
 

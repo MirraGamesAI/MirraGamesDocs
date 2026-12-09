@@ -10,7 +10,7 @@ sidebar:
 ### Требования
 
 1. Unity 2022.3 или Unity 6 (6.0, 6.3 или 6.6) с платформой сборки `WebGL`.
-2. MirraSDK 5.2.9.
+2. MirraSDK 5.2.9 или новее.
 3. Playgama Bridge for Unity 2.4.0 или новее.
 
 ### 1. Установите Playgama Bridge

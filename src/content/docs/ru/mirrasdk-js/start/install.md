@@ -9,10 +9,10 @@ sidebar:
 
 ### 1. Скачайте файл
 
-Скачайте версию 5.2.9: [mirraSDK.js](https://github.com/MirraSDK/SDK5/releases/download/v5.2.9/mirraSDK.js). Прямой адрес:
+Скачайте версию 5.2.10: [mirraSDK.js](https://github.com/MirraSDK/SDK5/releases/download/v5.2.10/mirraSDK.js). Прямой адрес:
 
 ```text
-https://github.com/MirraSDK/SDK5/releases/download/v5.2.9/mirraSDK.js
+https://github.com/MirraSDK/SDK5/releases/download/v5.2.10/mirraSDK.js
 ```
 
 Проверка: файл `mirraSDK.js` есть на вашем компьютере.

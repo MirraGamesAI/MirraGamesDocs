@@ -1,11 +1,11 @@
 ---
-title: Update to MirraSDK 5.2.9
-description: Move a Unity project to MirraSDK 5.2.9 and the DreamsTemplate WebGL template.
+title: Update to MirraSDK 5.2.10
+description: Move a Unity project to MirraSDK 5.2.10 and the DreamsTemplate WebGL template.
 sidebar:
   order: 4
 ---
 
-Move a project to MirraSDK 5.2.9 and DreamsTemplate. Make a copy of the project folder first, then do every step in order.
+Move a project to MirraSDK 5.2.10 and DreamsTemplate. Make a copy of the project folder first, then do every step in order.
 
 ### 1. Update MirraSDK
 
@@ -15,12 +15,12 @@ Move a project to MirraSDK 5.2.9 and DreamsTemplate. Make a copy of the project 
 Paste this address and click `Add` (Unity 6: `Install`):
 
 ```text
-https://github.com/MirraSDK/SDK5.git#5.2.9
+https://github.com/MirraSDK/SDK5.git#5.2.10
 ```
 
 Wait until Unity finishes the import.
 
-Check: Package Manager lists `MirraSDK5` with version `5.2.9`.
+Check: Package Manager lists `MirraSDK5` with version `5.2.10`.
 
 ### 2. Delete the old templates
 

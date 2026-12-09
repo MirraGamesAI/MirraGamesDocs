@@ -98,7 +98,7 @@ export default defineConfig({
         starlightLlmsTxt({
           projectName: 'MirraGames Docs',
           description:
-            'MirraSDK 5.2.9+ for Unity, the standalone mirraSDK.js for HTML5 games, the DreamsTemplate WebGL template and the publishing checklists for web portals and mobile stores.',
+            'MirraSDK 5.2.10+ for Unity, the standalone mirraSDK.js for HTML5 games, the DreamsTemplate WebGL template and the publishing checklists for web portals and mobile stores.',
         }),
         // Authored pages link downward with relative paths; scripts/lint-content.mjs validates those.
         starlightLinksValidator({ errorOnRelativeLinks: false }),

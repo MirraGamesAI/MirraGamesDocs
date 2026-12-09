@@ -12,7 +12,7 @@ Version 2.0.1 uses RuStore Pay 11.2.0, Review 10.5.2 and Core 10.5.1 from the Ru
 ### Requirements
 
 1. Unity 2022.3.38 or a later 2022.3 release, or Unity 6 (6.0, 6.3 or 6.6).
-2. MirraSDK 5.2.9.
+2. MirraSDK 5.2.9 or newer.
 3. External Dependency Manager for Unity (`com.google.external-dependency-manager`). It adds the RuStore Android libraries to the build. Install it, for example, from OpenUPM.
 4. `Minimum API Level` 24 or higher in `Player Settings > Android > Other Settings`.
 5. A game in RuStore Console with the same package name as the build.

@@ -9,10 +9,10 @@ Add `mirraSDK.js` to your HTML5 game build and load it from `index.html`.
 
 ### 1. Download the file
 
-Download version 5.2.9: [mirraSDK.js](https://github.com/MirraSDK/SDK5/releases/download/v5.2.9/mirraSDK.js). The direct address is:
+Download version 5.2.10: [mirraSDK.js](https://github.com/MirraSDK/SDK5/releases/download/v5.2.10/mirraSDK.js). The direct address is:
 
 ```text
-https://github.com/MirraSDK/SDK5/releases/download/v5.2.9/mirraSDK.js
+https://github.com/MirraSDK/SDK5/releases/download/v5.2.10/mirraSDK.js
 ```
 
 Check: the file `mirraSDK.js` is on your computer.

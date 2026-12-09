@@ -1,6 +1,6 @@
 ---
 title: Установка MirraSDK
-description: Добавьте MirraSDK 5.2.9 в проект Unity и выберите конфигурацию сборки.
+description: Добавьте MirraSDK 5.2.10 в проект Unity и выберите конфигурацию сборки.
 sidebar:
   order: 1
 ---
@@ -19,10 +19,10 @@ sidebar:
 Вставьте этот адрес и нажмите `Add` (Unity 6: `Install`):
 
 ```text
-https://github.com/MirraSDK/SDK5.git#5.2.9
+https://github.com/MirraSDK/SDK5.git#5.2.10
 ```
 
-Проверка: в Package Manager есть пакет `MirraSDK5` версии `5.2.9`.
+Проверка: в Package Manager есть пакет `MirraSDK5` версии `5.2.10`.
 
 ### 3. Выберите конфигурацию
 
