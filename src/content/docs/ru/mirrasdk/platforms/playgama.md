@@ -2,7 +2,7 @@
 title: Playgama
 description: Опубликуйте WebGL-игру в Playgama с Playgama Bridge и модулем Playgama для MirraSDK.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 Модуль `Playgama API for MirraSDK5` запускает игру в Playgama и на площадках ее партнеров через Playgama Bridge for Unity. Код игры остается обычным кодом MirraSDK.

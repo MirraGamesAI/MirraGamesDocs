@@ -184,3 +184,4 @@ int reward = MirraSDK.Flags.GetInt("daily_reward", 100);
 4. Payments are unavailable on the device: check the package name, `Console Application Id` and monetization in RuStore Console.
 5. A project with RuStore API 1.x: click the update button on the Toolkit card, then run `Fix setup`.
 6. Subscriptions, promotions, coupons and push notifications are not supported.
+7. The module works only in the `RuStore` build. To take RuStore Pay payments in a Google Play build, read the next page, RuStore Pay in other stores.
