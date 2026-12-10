@@ -68,15 +68,14 @@ public class PaymentsExample : MonoBehaviour {
 
 ### Особенности платформ
 
-- `MirraWebConfiguration`: успешный `Purchase` сам записывает выдачу. Не вызывайте `SupplyProduct` в `onSuccess`.
-- `MirraWebConfiguration`: список покупок загружается при запуске и при `RestorePurchases`. `IsAlreadyPurchased` увидит новую покупку только после следующего `RestorePurchases`.
+- `MirraWebConfiguration` и редактор: успешный `Purchase` сам записывает выдачу. Не вызывайте `SupplyProduct` в `onSuccess`.
+- `MirraWebConfiguration`: список покупок загружается при запуске и при `RestorePurchases`. Успешный `Purchase` добавляет товар в список до вызова `onSuccess`, поэтому `IsAlreadyPurchased` сразу его видит.
 - CrazyGames: `IsPaymentsAvailable` равно `false`. Скройте кнопки покупок и выдавайте товары другим способом.
 - VK и OK: покупки работают, только если в поле `Extra Args` группы `VK` или `OK` в `MirraWebConfiguration` указано `MirraHub`. Без этого `IsPaymentsAvailable` равно `true`, но `Purchase` вызывает `onError`. Эта настройка также переносит сохранения в облако MirraHub.
 - Конфигурации без покупок, например `GooglePlay`: `IsPaymentsAvailable` равно `true`, но `Purchase` вызывает `onError`.
 - В этих конфигурациях `GetProductData` возвращает `null`, а `RestorePurchases` передает `null`.
 - Веб-площадки без покупок, например Poki: `IsPaymentsAvailable` равно `true`, `Purchase` вызывает `onError`, а цена товара равна `-1`.
-- Редактор: открывается тестовое окно покупки. `Success with Supply` вызывает `onSuccess`, а `Close` вызывает `onError`.
-- Редактор: `Success with Supply` не записывает выдачу, поэтому при следующем запуске Play Mode товар восстановится еще раз.
+- Редактор: открывается тестовое окно покупки. `Success with Supply` вызывает `onSuccess` и записывает выдачу, а `Close` вызывает `onError`.
 - Редактор: `Success without Supply` имитирует потерянную выдачу. Перезапустите Play Mode, чтобы восстановить покупку.
 
 ### Важно

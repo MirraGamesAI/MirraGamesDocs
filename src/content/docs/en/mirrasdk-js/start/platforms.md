@@ -60,7 +60,6 @@ The host checks run in this table order, and the first match wins. A check match
 | `YandexGames` | the Yandex Games game host, or `app-id` is in the address query or hash | achievements, ads, analytics, data, flags, language, payments, platform, player |
 | `OK` | `ok.` | ads, language, player; data and payments with `MirraHub` in `ok.extraArgs` |
 | `VK` | `vk.` | achievements, ads, data, language, platform, player; payments with `MirraHub` in `vk.extraArgs` |
-| `PlayDeck` | `playdeck.` | ads, analytics, data, player |
 | `Telegram` | `telegram.` | None |
 | `CoolMath` | `coolmathgames.` | ads, analytics |
 | `Lagged` | `lagged.` | achievements, ads, player |
@@ -69,7 +68,6 @@ The host checks run in this table order, and the first match wins. A check match
 | `GamePix` | `gamepix.` | achievements, ads, analytics, data, language |
 | `MirraHub` | `mirrahub.` | None |
 | `LumixGames` | `lumixgames.` | ads |
-| `WelwiseGames` | `welwise-games.` | None in this version: the provider fails at startup |
 | `WgPlayground` | `wgplayground.` or `wgplayer.` | ads |
 | `YouTubePlayables` | `youtube` | achievements (`setScore` only), ads, analytics, data, language; flags, payments, platform and player are stubs |
 | `Unknown` | nothing matched | None |
@@ -79,6 +77,6 @@ Modules that a platform does not provide come from the fallback providers.
 ### Important
 
 1. Compare `sdk.platform.current` with the exact value: `sdk.platform.current === 'YandexGames'`.
-2. `Localhost`, `Telegram`, `Zygomatic`, `MSN`, `MirraHub` and `Unknown` have no providers. On `WelwiseGames` the provider fails at startup in this version. Every module there is a fallback.
+2. `Localhost`, `Telegram`, `Zygomatic`, `MSN`, `MirraHub` and `Unknown` have no providers. Every module there is a fallback.
 3. A forced platform applies everywhere, also on a local host. Remove it from builds for other portals.
 4. Outside coolmathgames.com, the `CoolMath` platform redirects the page to the CoolMath site. Do not force it or select it with `mirraPlatform`.

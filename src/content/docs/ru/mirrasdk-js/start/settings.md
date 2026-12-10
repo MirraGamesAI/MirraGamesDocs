@@ -67,8 +67,6 @@ startGame();
 | `gamePix.interstitialInterval` | `number` | `0` | GamePix |
 | `poki.interstitialInterval` | `number` | `0` | Poki |
 | `coolMath.interstitialInterval` | `number` | `0` | CoolMath |
-| `playDeck.interstitialInterval` | `number` | `0` | PlayDeck |
-| `welwiseGames.interstitialInterval` | `number` | `0` | WelwiseGames, в этой версии не действует |
 | `wgPlayground.interstitialInterval` | `number` | `0` | WgPlayground |
 | `youTubePlayables.interstitialInterval` | `number` | `0` | YouTube Playables |
 

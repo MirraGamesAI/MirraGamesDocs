@@ -32,18 +32,18 @@ sdk.analytics.gameplayStop(3);
 | `gameplayStart(level)` | `void` | Сообщает площадке, что игровой процесс начался. `level` необязателен. |
 | `gameplayRestart(level)` | `void` | Сообщает площадке, что игрок начал заново. `level` необязателен. |
 | `gameplayStop(level)` | `void` | Сообщает площадке, что игровой процесс остановился. `level` необязателен. |
-| `isGameplayStarted` | `boolean` | `true` между `gameplayStart` и `gameplayStop`, кроме времени показа рекламы. |
+| `isGameplayStarted` | `boolean` | `true` от `gameplayStart` или `gameplayRestart` до `gameplayStop`, кроме времени показа рекламы. |
 
 ### Особенности платформ
 
 | Имя | Где передается площадке |
 | --- | --- |
-| `gameIsReady` | Яндекс Игры, CrazyGames, Poki, CoolMath, PlayDeck, YouTube Playables |
+| `gameIsReady` | Яндекс Игры, CrazyGames, Poki, CoolMath, YouTube Playables |
 | `gameplayStart` | Яндекс Игры, CrazyGames, Poki, CoolMath, GamePix |
 | `gameplayRestart` | CoolMath, GamePix |
 | `gameplayStop` | Яндекс Игры, CrazyGames, Poki, CoolMath |
 
-На остальных платформах вызовы только пишут в консоль. На YouTube Playables `gameIsReady` отправляет `firstFrameReady`, а затем `gameReady`. SDK пропускает `firstFrameReady`, если `window.mirraYouTubeFirstFrameSent` равен `true`.
+Если у площадки нет события перезапуска, `gameplayRestart` работает как `gameplayStart`, когда игровой процесс остановлен. Во время рекламы перезапуск ждет ее окончания. На остальных платформах вызовы только пишут в консоль. На YouTube Playables `gameIsReady` отправляет `firstFrameReady`, а затем `gameReady`. SDK пропускает `firstFrameReady`, если `window.mirraYouTubeFirstFrameSent` равен `true`.
 
 ### Важно
 

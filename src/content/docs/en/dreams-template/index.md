@@ -28,7 +28,7 @@ The fields under the template list are optional. Empty fields keep their default
 
 With MirraSDK, leave `YOUTUBE_PLAYABLES` as it is. MirraSDK turns it on for `YouTubePlayablesConfiguration` builds and off for all other WebGL builds.
 
-If the project uses another WebGL template, follow the "Update to MirraSDK 5.2.9" guide in MirraSDK for Unity instead. It lists the old template folders to delete.
+If the project uses another WebGL template, follow the "Update to MirraSDK 5.2.10" guide in MirraSDK for Unity instead. It lists the old template folders to delete.
 
 ### Guides
 

@@ -32,18 +32,18 @@ sdk.analytics.gameplayStop(3);
 | `gameplayStart(level)` | `void` | Tells the portal that gameplay started. `level` is optional. |
 | `gameplayRestart(level)` | `void` | Tells the portal that the player restarted. `level` is optional. |
 | `gameplayStop(level)` | `void` | Tells the portal that gameplay stopped. `level` is optional. |
-| `isGameplayStarted` | `boolean` | `true` between `gameplayStart` and `gameplayStop`, except during ads. |
+| `isGameplayStarted` | `boolean` | `true` from `gameplayStart` or `gameplayRestart` until `gameplayStop`, except during ads. |
 
 ### Platform notes
 
 | Member | Sent to the portal on |
 | --- | --- |
-| `gameIsReady` | Yandex Games, CrazyGames, Poki, CoolMath, PlayDeck, YouTube Playables |
+| `gameIsReady` | Yandex Games, CrazyGames, Poki, CoolMath, YouTube Playables |
 | `gameplayStart` | Yandex Games, CrazyGames, Poki, CoolMath, GamePix |
 | `gameplayRestart` | CoolMath, GamePix |
 | `gameplayStop` | Yandex Games, CrazyGames, Poki, CoolMath |
 
-Everywhere else, the calls only log to the console. On YouTube Playables, `gameIsReady` sends `firstFrameReady` and then `gameReady`. It skips `firstFrameReady` when `window.mirraYouTubeFirstFrameSent` is `true`.
+Without a portal restart event, `gameplayRestart` acts as `gameplayStart` when gameplay is stopped. During an ad, a restart waits until the ad ends. Everywhere else, the calls only log to the console. On YouTube Playables, `gameIsReady` sends `firstFrameReady` and then `gameReady`. It skips `firstFrameReady` when `window.mirraYouTubeFirstFrameSent` is `true`.
 
 ### Important
 

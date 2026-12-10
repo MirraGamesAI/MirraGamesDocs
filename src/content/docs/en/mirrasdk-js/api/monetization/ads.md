@@ -77,7 +77,7 @@ if (sdk.ads.isBannerAvailable) {
 2. The `interstitialInterval` setting of each portal limits how often interstitials show. A skipped request calls `onClose(false)`.
 3. Banners work on Yandex Games, VK and OK. On VK and OK, call `invokeBanner()` without the `isBannerAvailable` check.
 4. `onBannerOpen` and `onBannerClose` run only on VK and OK. On Yandex Games, read `isBannerVisible`.
-5. On OK, `onClose` does not run when there is no ad or the player skips it. After a skipped rewarded ad on OK, the game stays paused and later ads are refused. On PlayDeck, a rewarded `onClose` never runs in this version. On Y8 and LumixGames, `onClose` may not run when AdSense has no ad to show. On these portals, do not wait for `onClose` without a timeout.
+5. On OK, `onClose` does not run when there is no ad or the player skips it. After a skipped rewarded ad on OK, the game stays paused and later ads are refused. On Y8 and LumixGames, `onClose` may not run when AdSense has no ad to show. On these portals, do not wait for `onClose` without a timeout.
 6. On Y8 and LumixGames, a rewarded `onClose` can receive `true` with no ad shown. This happens before the ad script loads or when it is blocked. It also happens when AdSense skips the ad. On CrazyGames during Basic Launch, a rewarded `onClose` receives `true` without an ad.
 
 ### Important

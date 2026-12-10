@@ -22,10 +22,7 @@ if (sdk.payments.isAvailable && sdk.payments.products.length > 0) {
 function onBuyClick() {
   sdk.payments.purchase(
     productTag,
-    async () => {
-      await sdk.payments.updatePurchases();
-      console.log('Bought:', sdk.payments.isProductPurchased(productTag));
-    },
+    () => console.log('Bought:', sdk.payments.isProductPurchased(productTag)),
     (error) => console.log('Purchase failed:', error)
   );
 }
@@ -57,5 +54,5 @@ function onBuyClick() {
 ### Important
 
 1. Products and purchases load during `createInstance`.
-2. A purchase does not update `purchases`. Call `await sdk.payments.updatePurchases()` before `isProductPurchased`.
-3. `purchase` removes every listener of `onPurchaseSuccess` and `onPurchaseError`, yours too. Use the `onSuccess` and `onError` arguments.
+2. A successful purchase adds its tag to `purchases` before `onSuccess` runs. A product bought twice is listed twice.
+3. Listeners you add to `onPurchaseSuccess` and `onPurchaseError` stay across purchases and run for each one.

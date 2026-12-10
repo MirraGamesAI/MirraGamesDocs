@@ -12,7 +12,7 @@ sidebar:
 ### Требования
 
 1. Unity 2022.3.38 или более поздняя версия 2022.3 либо Unity 6 (6.0, 6.3 или 6.6).
-2. MirraSDK 5.2.9.
+2. MirraSDK 5.2.9 или новее.
 3. External Dependency Manager for Unity (`com.google.external-dependency-manager`). Он добавляет Android-библиотеки RuStore в сборку. Установите его, например, из OpenUPM.
 4. `Minimum API Level` 24 или выше в `Player Settings > Android > Other Settings`.
 5. Игра в RuStore Console с тем же именем пакета, что и у сборки.
@@ -184,3 +184,4 @@ int reward = MirraSDK.Flags.GetInt("daily_reward", 100);
 4. Покупки недоступны на устройстве: проверьте имя пакета, `Console Application Id` и монетизацию в RuStore Console.
 5. Проект с RuStore API 1.x: нажмите кнопку обновления на карточке в Toolkit, затем запустите `Fix setup`.
 6. Подписки, акции, купоны и push-уведомления не поддерживаются.
+7. Модуль работает только в сборке `RuStore`. Чтобы принимать оплату через RuStore Pay в сборке для Google Play, прочитайте следующую страницу: RuStore Pay в других магазинах.

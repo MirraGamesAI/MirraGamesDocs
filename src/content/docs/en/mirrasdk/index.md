@@ -14,7 +14,7 @@ Read the pages below in order.
 1. [Install MirraSDK](start/install/): add the package and pick a build configuration.
 2. [Initialization](start/initialization/): wait for MirraSDK in an empty first scene, then load the game.
 3. [Toolkit](start/toolkit/): the Toolkit window, the configurations and their settings.
-4. [Update to MirraSDK 5.2.9](start/update/): move an existing project to MirraSDK 5.2.9 and DreamsTemplate.
+4. [Update to MirraSDK 5.2.10](start/update/): move an existing project to MirraSDK 5.2.10 and DreamsTemplate.
 5. [Troubleshooting](start/troubleshooting/): common problems and how to fix them.
 
 ### Monetization

@@ -14,7 +14,7 @@ MirraSDK - это пакет Unity с одним C# API для рекламы, �
 1. [Установка MirraSDK](start/install/): добавьте пакет и выберите конфигурацию сборки.
 2. [Инициализация](start/initialization/): дождитесь готовности MirraSDK в пустой первой сцене, затем загрузите игру.
 3. [Toolkit](start/toolkit/): окно Toolkit, конфигурации и их настройки.
-4. [Обновление до MirraSDK 5.2.9](start/update/): переведите существующий проект на MirraSDK 5.2.9 и DreamsTemplate.
+4. [Обновление до MirraSDK 5.2.10](start/update/): переведите существующий проект на MirraSDK 5.2.10 и DreamsTemplate.
 5. [Решение проблем](start/troubleshooting/): частые проблемы и как их исправить.
 
 ### Монетизация

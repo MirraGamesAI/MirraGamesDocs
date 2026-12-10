@@ -26,10 +26,8 @@ MirraSDK finds these portals by itself. They need no add-on module.
 | [Lagged](https://lagged.com/) | `Lagged` |
 | LumixGames | `LumixGames` |
 | [OK](https://ok.ru/games) | `OK` |
-| [PlayDeck](https://www.playdeck.io/) | `PlayDeck` |
 | [Poki](https://poki.com/) | `Poki` |
 | [VK](https://vk.com/games) | `VK` |
-| WelwiseGames | `WelwiseGames` |
 | [WGplayground](https://www.wgplayground.com/) | `WgPlayground` |
 | [Y8](https://www.y8.com/) | `Y8` |
 | [Yandex Games](https://yandex.com/games/) | `YandexGames` |
@@ -38,8 +36,6 @@ MirraSDK finds these portals by itself. They need no add-on module.
 `MirraSDK.Platform.Current` returns the `PlatformType` of the portal. For YouTube Playables build with `YouTubePlayablesConfiguration` instead.
 
 On a site outside the table, fallback modules run. Saves then go to the browser `localStorage`, and ads and payments are unavailable.
-
-On WelwiseGames the portal provider fails at startup in this version, so fallback modules run there too.
 
 ### How MirraSDK finds the portal
 

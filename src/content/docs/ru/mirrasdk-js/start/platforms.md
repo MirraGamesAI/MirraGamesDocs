@@ -60,7 +60,6 @@ http://localhost:8080/?mirraPlatform=CrazyGames
 | `YandexGames` | игровой хост Яндекс Игр, или `app-id` есть в запросе или хеше адреса | achievements, ads, analytics, data, flags, language, payments, platform, player |
 | `OK` | `ok.` | ads, language, player; data и payments с `MirraHub` в `ok.extraArgs` |
 | `VK` | `vk.` | achievements, ads, data, language, platform, player; payments с `MirraHub` в `vk.extraArgs` |
-| `PlayDeck` | `playdeck.` | ads, analytics, data, player |
 | `Telegram` | `telegram.` | Нет |
 | `CoolMath` | `coolmathgames.` | ads, analytics |
 | `Lagged` | `lagged.` | achievements, ads, player |
@@ -69,7 +68,6 @@ http://localhost:8080/?mirraPlatform=CrazyGames
 | `GamePix` | `gamepix.` | achievements, ads, analytics, data, language |
 | `MirraHub` | `mirrahub.` | Нет |
 | `LumixGames` | `lumixgames.` | ads |
-| `WelwiseGames` | `welwise-games.` | Нет в этой версии: провайдер падает при запуске |
 | `WgPlayground` | `wgplayground.` или `wgplayer.` | ads |
 | `YouTubePlayables` | `youtube` | achievements (только `setScore`), ads, analytics, data, language; flags, payments, platform и player - заглушки |
 | `Unknown` | ничего не совпало | Нет |
@@ -79,6 +77,6 @@ http://localhost:8080/?mirraPlatform=CrazyGames
 ### Важно
 
 1. Сравнивайте `sdk.platform.current` с точным значением: `sdk.platform.current === 'YandexGames'`.
-2. У `Localhost`, `Telegram`, `Zygomatic`, `MSN`, `MirraHub` и `Unknown` нет провайдеров. На `WelwiseGames` в этой версии провайдер падает при запуске. Там все модули из fallback.
+2. У `Localhost`, `Telegram`, `Zygomatic`, `MSN`, `MirraHub` и `Unknown` нет провайдеров. Там все модули из fallback.
 3. Заданная вручную платформа действует везде, и на локальном хосте тоже. Уберите ее из сборок для других площадок.
 4. Вне coolmathgames.com платформа `CoolMath` перенаправляет страницу на сайт CoolMath. Не задавайте ее вручную и не выбирайте через `mirraPlatform`.
