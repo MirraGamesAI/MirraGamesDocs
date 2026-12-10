@@ -2,5 +2,6 @@
   "checklist.progress": "готово",
   "checklist.reset": "Сбросить прогресс",
   "checklist.resetConfirm": "Снять все отметки в этом чеклисте?",
-  "home.products": "Продукты"
+  "home.products": "Продукты",
+  "raw.title": "Открыть эту страницу в формате Markdown"
 }

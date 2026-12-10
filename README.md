@@ -12,8 +12,9 @@ The site lives at [mirragamesai.github.io/MirraGamesDocs](https://mirragamesai.g
 4. Checklist progress saved in the browser
 5. Step cards from plain Markdown
 6. Full-text search, llms.txt, sitemap
-7. Readable on phones from 320 px
-8. Linter for style and language parity
+7. Raw Markdown of every page
+8. Readable on phones from 320 px
+9. Linter for style and language parity
 
 ### Requirements
 

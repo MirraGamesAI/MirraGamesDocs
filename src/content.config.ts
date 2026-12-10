@@ -30,6 +30,7 @@ export const collections = {
         'checklist.progress': z.string().optional(),
         'checklist.reset': z.string().optional(),
         'checklist.resetConfirm': z.string().optional(),
+        'raw.title': z.string().optional(),
       }),
     }),
   }),

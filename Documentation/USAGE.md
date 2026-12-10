@@ -8,6 +8,8 @@ Every page is a Markdown file written in a small, strict subset, so it reads the
 2. Both files of a pair have the same `###` headings count and the same code blocks, byte for byte. Code comments stay in English in both.
 3. The frontmatter holds `title`, a one-sentence `description` and, inside a sidebar group, `sidebar` with `order`.
 4. The folder decides the sidebar: `mirrasdk/`, `mirrasdk-js/`, `dreams-template/` and `checklists/` are the products, and their `start/`, `api/<group>/` and `platforms/` folders are its groups.
+5. Each page also serves its Markdown source at its address with `.md` in place of the final slash: `en/mirrasdk/start/update.md`. The Raw button next to the page title opens it.
+6. `npm run preview` sends these `.md` files without a charset, so Russian text looks garbled there. `npm run dev` and GitHub Pages send UTF-8.
 
 ### Markdown subset
 
