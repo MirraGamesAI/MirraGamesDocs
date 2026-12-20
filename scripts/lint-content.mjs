@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { generatedPages } from './generated-pages.mjs';
+import { isGeneratedPage, isGeneratedUrl } from './generated-pages.mjs';
 
 const repository = fileURLToPath(new URL('..', import.meta.url));
 const docsRoot = join(repository, 'src', 'content', 'docs');
@@ -40,12 +40,10 @@ function listFiles(folder, prefix = '') {
 const pages = listFiles(docsRoot)
   .filter((file) => /\.mdx?$/.test(file))
   .map(describePage)
-  .filter((page) => !(page.locale && generatedPages.includes(page.key)));
+  .filter((page) => !(page.locale && isGeneratedPage(page.key)));
 
+// Generated pages do not exist until the sync has run, so their addresses are accepted by rule.
 const knownUrls = new Set(pages.map((page) => page.url).filter(Boolean));
-for (const locale of locales) {
-  for (const key of generatedPages) knownUrls.add(`/${locale}/${key}/`);
-}
 
 // Characters: printable ASCII plus Cyrillic letters (including Ё and ё).
 function isAllowedCharacter(character) {
@@ -79,7 +77,7 @@ function checkLink(page, line, target, isImage) {
   const url = resolved.endsWith('/') ? resolved : `${resolved}/`;
   if (!url.startsWith(page.url) || url === page.url) {
     report(page.file, line, `link must point to a page below this one: ${target}`);
-  } else if (!knownUrls.has(url)) {
+  } else if (!knownUrls.has(url) && !isGeneratedUrl(url)) {
     report(page.file, line, `link target not found: ${target}`);
   }
 }

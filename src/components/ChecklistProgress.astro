@@ -2,15 +2,19 @@
 // Makes a checklist page interactive: enables its task checkboxes, keeps each item's state in
 // localStorage (`mirragames-docs:checklist:<checklist>:<item id>`, shared by every language because
 // item ids such as `A1` match across translations), and shows overall progress pinned to the
-// bottom of the screen, a count per `##` section and a Reset button.
+// bottom of the screen, a count per section and a Reset button. It also turns the tag counts
+// under the lead into a filter.
+// Items come in two shapes: the markup of `src/plugins/checklist-markup.mjs` (`li[data-item]` under
+// `###` sections) and the bold label of the older single-file checklists (`**A1.**` under `##`).
+import { checklistKey, storagePrefix } from './checklist-storage';
+
 const { id } = Astro.locals.starlightRoute;
-const checklist = id.split('/').at(-1);
 const t = Astro.locals.t;
 ---
 
 <checklist-progress
   class="not-content"
-  data-checklist={checklist}
+  data-prefix={`${storagePrefix}${checklistKey(id)}:`}
   data-done-label={t('checklist.progress')}
   data-confirm={t('checklist.resetConfirm')}
 >
@@ -22,7 +26,7 @@ const t = Astro.locals.t;
 </checklist-progress>
 
 <script>
-  const itemLabel = /^([A-Z]+\d+)\.$/;
+  const boldLabel = /^([A-Z]+\d+)\.$/;
 
   type Item = { id: string; checkbox: HTMLInputElement; row: HTMLLIElement };
   type Section = { heading: Element; badge: HTMLSpanElement; items: Item[] };
@@ -50,8 +54,11 @@ const t = Astro.locals.t;
     #sections: Section[] = [];
 
     connectedCallback(): void {
-      this.#prefix = `mirragames-docs:checklist:${this.dataset.checklist}:`;
-      this.#collect();
+      this.#prefix = this.dataset.prefix ?? '';
+      const content = this.parentElement?.querySelector<HTMLElement>('.sl-markdown-content');
+      if (!content) return;
+      this.#collect(content);
+      this.#connectFilter(content);
       this.#load();
       this.querySelector('[data-reset]')?.addEventListener('click', () => this.#reset());
       window.addEventListener('storage', (event) => {
@@ -59,13 +66,35 @@ const t = Astro.locals.t;
       });
     }
 
-    // Walks the page in order: each `##` heading opens a section, each labelled task item joins it.
-    #collect(): void {
-      const content = this.parentElement?.querySelector('.sl-markdown-content');
-      if (!content) return;
+    // Labels an item of the older shape, `<input> <strong>A1.</strong> text`, and returns its id.
+    #labelBoldItem(row: HTMLLIElement, checkbox: HTMLInputElement): string | undefined {
+      const label = row.querySelector(':scope > strong');
+      const id = label?.textContent?.trim().match(boldLabel)?.[1];
+      if (!label || !id) return undefined;
+
+      const text = [...row.childNodes]
+        .filter((child) => !(child instanceof HTMLUListElement || child instanceof HTMLOListElement))
+        .map((child) => child.textContent)
+        .join('')
+        .replace(/\s+/g, ' ')
+        .trim();
+      checkbox.id = `checklist-item-${id}`;
+      checkbox.setAttribute('aria-label', text);
+      const labelElement = document.createElement('label');
+      labelElement.htmlFor = checkbox.id;
+      label.replaceWith(labelElement);
+      labelElement.append(label);
+      row.classList.add('checklist-item');
+      return id;
+    }
+
+    // Walks the page in order: each section heading opens a section, each labelled task item joins it.
+    #collect(content: HTMLElement): void {
+      const isMarkedUp = content.querySelector('li.checklist-item[data-item]') !== null;
+      const sectionHeading = `.sl-heading-wrapper.level-${isMarkedUp ? 'h3' : 'h2'}`;
       let section: Section | undefined;
       for (const node of content.children) {
-        if (node.matches('.sl-heading-wrapper.level-h2')) {
+        if (node.matches(sectionHeading)) {
           const badge = document.createElement('span');
           badge.className = 'checklist-section-count';
           section = { heading: node, badge, items: [] };
@@ -74,26 +103,12 @@ const t = Astro.locals.t;
         }
         for (const row of node.querySelectorAll<HTMLLIElement>('li.task-list-item')) {
           const checkbox = row.querySelector<HTMLInputElement>(':scope > input[type="checkbox"]');
-          const label = row.querySelector(':scope > strong');
-          const id = label?.textContent?.trim().match(itemLabel)?.[1];
-          if (!checkbox || !label || !id) continue;
-
-          const text = [...row.childNodes]
-            .filter((child) => !(child instanceof HTMLUListElement || child instanceof HTMLOListElement))
-            .map((child) => child.textContent)
-            .join('')
-            .replace(/\s+/g, ' ')
-            .trim();
+          if (!checkbox) continue;
+          const id = row.dataset.item ?? this.#labelBoldItem(row, checkbox);
+          if (!id) continue;
           checkbox.disabled = false;
           // localStorage is the only source of truth: stop the browser restoring old states on Back.
           checkbox.autocomplete = 'off';
-          checkbox.id = `checklist-item-${id}`;
-          checkbox.setAttribute('aria-label', text);
-          const labelElement = document.createElement('label');
-          labelElement.htmlFor = checkbox.id;
-          label.replaceWith(labelElement);
-          labelElement.append(label);
-          row.classList.add('checklist-item');
 
           const item = { id, checkbox, row };
           checkbox.addEventListener('change', () => {
@@ -107,6 +122,20 @@ const t = Astro.locals.t;
       // Sections without items (such as Sources) get no count.
       this.#sections = this.#sections.filter((candidate) => candidate.items.length > 0);
       for (const { heading, badge } of this.#sections) heading.append(badge);
+    }
+
+    // The tag counts become buttons: one tag at a time, or all of them.
+    #connectFilter(content: HTMLElement): void {
+      const buttons = [...content.querySelectorAll<HTMLButtonElement>('.checklist-filter__button')];
+      for (const button of buttons) {
+        button.disabled = false;
+        button.addEventListener('click', () => {
+          const filter = button.dataset.filter ?? 'all';
+          for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+          if (filter === 'all') delete content.dataset.checklistFilter;
+          else content.dataset.checklistFilter = filter;
+        });
+      }
     }
 
     #load(): void {

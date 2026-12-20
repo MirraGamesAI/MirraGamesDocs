@@ -2,6 +2,12 @@
   "checklist.progress": "done",
   "checklist.reset": "Reset progress",
   "checklist.resetConfirm": "Clear every ticked item on this checklist?",
+  "checklist.platforms": "Platforms",
+  "checklist.commonSummary": "What applies on every platform: engine and browser rules, rules most platforms share, and engineering practice.",
+  "checklist.checks_one": "{{count}} check",
+  "checklist.checks_other": "{{count}} checks",
+  "checklist.required_one": "{{count}} required",
+  "checklist.required_other": "{{count}} required",
   "home.products": "Products",
   "raw.title": "Open this page as Markdown"
 }
