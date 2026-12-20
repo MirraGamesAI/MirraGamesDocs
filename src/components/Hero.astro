@@ -49,6 +49,11 @@ const localeRoot = route.locale ? `${base}/${route.locale}/` : `${base}/`;
     .products ul {
       grid-template-columns: repeat(2, 1fr);
     }
+
+    /* An odd number of cards: the last one takes the whole row instead of leaving a gap. */
+    .products li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
   }
 
   .product {

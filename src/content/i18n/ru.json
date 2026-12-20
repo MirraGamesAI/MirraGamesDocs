@@ -1,7 +1,17 @@
 {
   "checklist.progress": "готово",
   "checklist.reset": "Сбросить прогресс",
-  "checklist.resetConfirm": "Снять все отметки в этом чеклисте?",
+  "checklist.resetConfirm": "Снять все отметки в этом чек-листе?",
+  "checklist.platforms": "Площадки",
+  "checklist.commonSummary": "То, что относится к любой площадке: правила движка и браузера, общие правила большинства площадок и инженерная практика.",
+  "checklist.checks_one": "{{count}} проверка",
+  "checklist.checks_few": "{{count}} проверки",
+  "checklist.checks_many": "{{count}} проверок",
+  "checklist.checks_other": "{{count}} проверки",
+  "checklist.required_one": "{{count}} обязательная",
+  "checklist.required_few": "{{count}} обязательные",
+  "checklist.required_many": "{{count}} обязательных",
+  "checklist.required_other": "{{count}} обязательные",
   "home.products": "Продукты",
   "raw.title": "Открыть эту страницу в формате Markdown"
 }

@@ -5,7 +5,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { generatedPages } from './generated-pages.mjs';
+import { generatedFolders, generatedPages, retiredPages } from './generated-pages.mjs';
 
 const owner = 'MirraGamesAI';
 const locales = ['en', 'ru'];
@@ -15,26 +15,11 @@ const docsRoot = fileURLToPath(new URL('../src/content/docs/', import.meta.url))
 // may be missing upstream, and Starlight then shows the English page with its untranslated notice.
 const sources = [
   {
-    repository: 'PublishingChecklistWebGL',
-    pages: [
-      {
-        page: 'checklists/webgl',
-        order: 1,
-        checklist: true,
-        files: { en: 'Markdown/publishing-checklist.md', ru: 'Markdown/publishing-checklist-russian.md' },
-        description: {
-          en: 'Every check a Unity WebGL build must pass before release on web platforms.',
-          ru: 'Все проверки, которые сборка Unity WebGL проходит перед релизом на веб-площадках.',
-        },
-      },
-    ],
-  },
-  {
     repository: 'PublishingChecklistMobile',
     pages: [
       {
         page: 'checklists/mobile',
-        order: 2,
+        order: 1,
         checklist: true,
         files: { en: 'Markdown/publishing-checklist.md', ru: 'Markdown/publishing-checklist-russian.md' },
         description: {
@@ -83,6 +68,81 @@ const sources = [
     ],
   },
 ];
+
+// A checklist set fills one whole folder: the common checklist, one page per platform file of the release,
+// and a hub that lists them. A platform added or removed upstream needs no change here.
+// `directories` hold `common.md` and `Platforms/<key>.md` in the source repository.
+const checklistSets = [
+  {
+    repository: 'PublishingChecklistWeb',
+    folder: 'checklists/web',
+    directories: { en: 'Checklists/English', ru: 'Checklists/Russian' },
+  },
+];
+
+// Wording of the source checklists that the sync reads, and the text of the hub page it writes.
+const checklistText = {
+  en: {
+    tags: { Required: 'required', Recommended: 'recommended', Practice: 'practice' },
+    platformName: /^(.+) Checklist$/,
+    pageTitle: (title) => title.replace(/ Checklist$/, ' checklist'),
+    checkedOn: /^Checked on \d{4}-\d{2}-\d{2}\.$/,
+    version: (tag) => `Version ${tag}.`,
+    commonMention: ['the common checklist', 'the [common checklist](../../common/)'],
+    hubTitle: 'Web publishing checklists',
+    hubLabel: 'Overview',
+    hubDescription: (platforms) =>
+      `One common checklist and ${platforms} platform checklists for a Unity WebGL game. Go through the common one once, then the one of each platform the game goes to.`,
+    hubBody: ({ tag, repository, releases }) => [
+      '### How to read',
+      '',
+      '| Tag | Meaning |',
+      '| --- | --- |',
+      '| `Required` | An official source states it as mandatory, forbidden, or a rejection reason. |',
+      '| `Recommended` | An official source advises it or calls it optional. |',
+      '| `Practice` | No official source states it; kept from publishing experience. |',
+      '',
+      '1. A number after a rule opens the entry in Sources that states it.',
+      '2. A section marked `If used` applies only when the game has that feature.',
+      '3. The buttons above the first section show the checks of one tag at a time.',
+      '4. Ticks are saved in this browser, separately for each checklist.',
+      '',
+      '### Source',
+      '',
+      `These pages show version ${tag} of [PublishingChecklistWeb](${repository}). Its [latest release](${releases}) has every checklist as a PDF file.`,
+    ],
+  },
+  ru: {
+    tags: { 'Обязательно': 'required', 'Рекомендуется': 'recommended', 'Практика': 'practice' },
+    platformName: /^Чек-лист (.+)$/,
+    pageTitle: (title) => title,
+    checkedOn: /^Проверено \d{4}-\d{2}-\d{2}\.$/,
+    version: (tag) => `Версия ${tag}.`,
+    commonMention: ['с общим чек-листом', 'с [общим чек-листом](../../common/)'],
+    hubTitle: 'Чек-листы публикации в вебе',
+    hubLabel: 'Обзор',
+    hubDescription: (platforms) =>
+      `Общий чек-лист и чек-листы ${platforms} площадок для игры на Unity WebGL. Пройдите общий один раз, затем чек-лист каждой площадки, на которую выходит игра.`,
+    hubBody: ({ tag, repository, releases }) => [
+      '### Как читать',
+      '',
+      '| Метка | Значение |',
+      '| --- | --- |',
+      '| `Обязательно` | Официальный источник называет это обязательным, запрещенным или причиной отказа. |',
+      '| `Рекомендуется` | Официальный источник советует это или называет необязательным. |',
+      '| `Практика` | В официальных источниках этого нет; правило из опыта публикаций. |',
+      '',
+      '1. Число после правила открывает запись в разделе "Источники", где это правило записано.',
+      '2. Раздел с пометкой `Если есть` относится только к играм с такой возможностью.',
+      '3. Кнопки над первым разделом оставляют проверки только с одной меткой.',
+      '4. Отметки сохраняются в этом браузере, отдельно для каждого чек-листа.',
+      '',
+      '### Источник',
+      '',
+      `Эти страницы показывают версию ${tag} репозитория [PublishingChecklistWeb](${repository}). В его [последнем релизе](${releases}) каждый чек-лист есть в виде PDF-файла.`,
+    ],
+  },
+};
 
 // GitHub alert type -> Starlight aside variant.
 const asideVariants = { NOTE: 'note', TIP: 'tip', IMPORTANT: 'note', WARNING: 'caution', CAUTION: 'danger' };
@@ -231,18 +291,165 @@ async function syncSource(source) {
   return { repository: source.repository, tag, written };
 }
 
+/** The path of every file in the repository at the tag. */
+async function releaseFiles(repository, tag) {
+  const response = await request(`https://api.github.com/repos/${owner}/${repository}/git/trees/${encodeURIComponent(tag)}?recursive=1`, { api: true });
+  const { tree, truncated } = await response.json();
+  if (truncated) throw new Error(`File list of ${repository} ${tag} is cut short by GitHub`);
+  return tree.filter((entry) => entry.type === 'blob').map((entry) => entry.path);
+}
+
+/** Splits one source checklist into its title, platform name, lead paragraph, body and item counts by tag. */
+function readChecklist(markdown, file, locale) {
+  const text = checklistText[locale];
+  const lines = markdown.replace(/\r\n?/g, '\n').split('\n');
+  const titleIndex = lines.findIndex((line) => line.trim() !== '');
+  const title = /^### (.+?)\s*$/.exec(lines[titleIndex] ?? '')?.[1];
+  if (!title) throw new Error(`No ### title on the first line of ${file}`);
+  const body = lines.slice(titleIndex + 1);
+  while (body[0]?.trim() === '') body.shift();
+  const lead = body[0] ?? '';
+  if (!lead || /^(#|-|\d+\.)/.test(lead)) throw new Error(`No lead paragraph in ${file}`);
+
+  const counts = { required: 0, recommended: 0, practice: 0 };
+  for (const line of body) {
+    const item = /^- \[ \] [A-Z]+\d+\. `([^`]+)` /.exec(line);
+    if (!item) continue;
+    const tag = text.tags[item[1]];
+    if (!tag) throw new Error(`Unknown tag ${item[1]} in ${file}`);
+    counts[tag]++;
+  }
+  const total = counts.required + counts.recommended + counts.practice;
+  if (total === 0) throw new Error(`No checklist items in ${file}`);
+  return { title, name: text.platformName.exec(title)?.[1] ?? title, lead, body, counts, total };
+}
+
+function checklistPage(checklist, context) {
+  const text = checklistText[context.locale];
+  const [mention, link] = text.commonMention;
+  const body = checklist.body.map((line, index) => {
+    if (index === 0 && context.platform) return line.replace(mention, link);
+    if (text.checkedOn.test(line)) return `${line} ${text.version(context.tag)}`;
+    return rewriteLinks(line, context);
+  });
+  const description = checklist.lead.split(/(?<=\.)\s/)[0];
+  const frontmatter = [
+    '---',
+    `# Generated by scripts/sync-sources.mjs from ${owner}/${context.repository} ${context.tag}. Do not edit.`,
+    `title: ${JSON.stringify(text.pageTitle(checklist.title))}`,
+    `description: ${JSON.stringify(description)}`,
+    'sidebar:',
+    ...(context.platform ? [`  label: ${JSON.stringify(checklist.name)}`] : []),
+    `  order: ${context.order}`,
+    `editUrl: ${JSON.stringify(`https://github.com/${owner}/${context.repository}/blob/${context.tag}/${context.file}`)}`,
+    `lastUpdated: ${context.published}`,
+    'checklist: true',
+    '---',
+  ];
+  return `${frontmatter.join('\n')}\n\n${body.join('\n').replace(/\n+$/, '')}\n`;
+}
+
+function hubCard(title, link, checklist) {
+  const { required, recommended, practice } = checklist.counts;
+  return `{ title: ${JSON.stringify(title)}, link: ${JSON.stringify(link)}, total: ${checklist.total}, required: ${required}, recommended: ${recommended}, practice: ${practice} }`;
+}
+
+function hubPage(common, platforms, context) {
+  const text = checklistText[context.locale];
+  const repository = `https://github.com/${owner}/${context.repository}`;
+  const frontmatter = [
+    '---',
+    `# Generated by scripts/sync-sources.mjs from ${owner}/${context.repository} ${context.tag}. Do not edit.`,
+    `title: ${JSON.stringify(text.hubTitle)}`,
+    `description: ${JSON.stringify(text.hubDescription(platforms.length))}`,
+    'sidebar:',
+    `  label: ${JSON.stringify(text.hubLabel)}`,
+    '  order: 0',
+    'editUrl: false',
+    `lastUpdated: ${context.published}`,
+    'checklistHub:',
+    `  common: ${hubCard(text.pageTitle(common.title), 'common/', common)}`,
+    '  platforms:',
+    ...platforms.map(({ key, checklist }) => `    - ${hubCard(checklist.name, `platforms/${key}/`, checklist)}`),
+    '---',
+  ];
+  const body = text.hubBody({ tag: context.tag, repository, releases: `${repository}/releases/latest` });
+  return `${frontmatter.join('\n')}\n\n${body.join('\n')}\n`;
+}
+
+async function syncChecklistSet(set) {
+  const { repository, folder, directories } = set;
+  const { tag, published } = await latestRelease(repository);
+  const files = await releaseFiles(repository, tag);
+
+  // The English folder decides the pages; the other languages must hold the same files.
+  const [primary, ...translated] = locales;
+  const keysOf = (locale) => {
+    const prefix = `${directories[locale]}/Platforms/`;
+    return files.filter((file) => file.startsWith(prefix) && /^[a-z0-9]+(-[a-z0-9]+)*\.md$/.test(file.slice(prefix.length))).map((file) => file.slice(prefix.length, -3));
+  };
+  const keys = keysOf(primary);
+  if (keys.length === 0) throw new Error(`No platform checklists under ${directories[primary]}/Platforms in ${repository} ${tag}`);
+  for (const locale of [primary, ...translated]) {
+    const theirs = keysOf(locale);
+    const missing = keys.filter((key) => !theirs.includes(key));
+    const extra = theirs.filter((key) => !keys.includes(key));
+    const hasCommon = files.includes(`${directories[locale]}/common.md`);
+    if (missing.length || extra.length || !hasCommon) {
+      throw new Error(`${repository} ${tag}: ${directories[locale]} is out of step (missing: ${missing.join(', ') || 'none'}; extra: ${extra.join(', ') || 'none'}; common.md: ${hasCommon ? 'found' : 'missing'})`);
+    }
+  }
+
+  const read = async (locale, file) => {
+    const response = await request(`https://raw.githubusercontent.com/${owner}/${repository}/${tag}/${file}`);
+    return readChecklist(await response.text(), file, locale);
+  };
+  const written = [];
+  for (const locale of locales) {
+    const context = { repository, tag, published, locale, pages: [], page: { page: folder } };
+    const commonFile = `${directories[locale]}/common.md`;
+    const [common, ...platformChecklists] = await Promise.all([
+      read(locale, commonFile),
+      ...keys.map((key) => read(locale, `${directories[locale]}/Platforms/${key}.md`)),
+    ]);
+    // Sorted by name with one fixed collation, so both languages list the platforms in the same order.
+    const platforms = keys
+      .map((key, index) => ({ key, checklist: platformChecklists[index] }))
+      .sort((a, b) => a.checklist.name.localeCompare(b.checklist.name, 'en', { sensitivity: 'base' }) || a.key.localeCompare(b.key, 'en'));
+
+    written.push({ path: `${locale}/${folder}/index.md`, content: hubPage(common, platforms, context) });
+    written.push({
+      path: `${locale}/${folder}/common.md`,
+      content: checklistPage(common, { ...context, file: commonFile, order: 1, platform: false }),
+    });
+    platforms.forEach(({ key, checklist }, index) => {
+      const file = `${directories[locale]}/Platforms/${key}.md`;
+      written.push({
+        path: `${locale}/${folder}/platforms/${key}.md`,
+        content: checklistPage(checklist, { ...context, file, order: index + 1, platform: true }),
+      });
+    });
+  }
+  return { repository, tag, written };
+}
+
 const produced = sources.flatMap((source) => source.pages.map((page) => page.page));
 const unlisted = produced.filter((page) => !generatedPages.includes(page));
 const unproduced = generatedPages.filter((page) => !produced.includes(page));
-if (unlisted.length || unproduced.length) {
-  console.error(`sync-sources: generated-pages.mjs is out of step (unlisted: ${unlisted.join(', ') || 'none'}; not produced: ${unproduced.join(', ') || 'none'})`);
+const producedFolders = checklistSets.map((set) => set.folder);
+const unlistedFolders = producedFolders.filter((folder) => !generatedFolders.includes(folder));
+const unproducedFolders = generatedFolders.filter((folder) => !producedFolders.includes(folder));
+if (unlisted.length || unproduced.length || unlistedFolders.length || unproducedFolders.length) {
+  const list = (items) => items.join(', ') || 'none';
+  console.error(`sync-sources: generated-pages.mjs is out of step (unlisted: ${list([...unlisted, ...unlistedFolders])}; not produced: ${list([...unproduced, ...unproducedFolders])})`);
   process.exit(1);
 }
 
 try {
-  const results = await Promise.all(sources.map(syncSource));
+  const results = await Promise.all([...sources.map(syncSource), ...checklistSets.map(syncChecklistSet)]);
   for (const locale of locales) {
-    for (const page of generatedPages) rmSync(join(docsRoot, locale, `${page}.md`), { force: true });
+    for (const page of [...generatedPages, ...retiredPages]) rmSync(join(docsRoot, locale, `${page}.md`), { force: true });
+    for (const folder of generatedFolders) rmSync(join(docsRoot, locale, folder), { recursive: true, force: true });
   }
   for (const { repository, tag, written } of results) {
     for (const { path, content } of written) {
@@ -250,7 +457,8 @@ try {
       mkdirSync(dirname(target), { recursive: true });
       writeFileSync(target, content);
     }
-    console.log(`sync-sources: ${repository} ${tag} -> ${written.map(({ path }) => path).join(', ')}`);
+    const listed = written.length > 8 ? `${written.length} pages under ${[...new Set(written.map(({ path }) => path.split('/').slice(0, 3).join('/')))].join(', ')}` : written.map(({ path }) => path).join(', ');
+    console.log(`sync-sources: ${repository} ${tag} -> ${listed}`);
   }
 } catch (error) {
   const cause = error.cause ? ` (${error.cause.message ?? error.cause})` : '';

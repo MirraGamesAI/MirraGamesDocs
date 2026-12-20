@@ -6,8 +6,10 @@ import starlightSidebarTopics from 'starlight-sidebar-topics';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import starlightLinksValidator from 'starlight-links-validator';
 import guideMarkup from './src/plugins/guide-markup.mjs';
+import checklistMarkup from './src/plugins/checklist-markup.mjs';
 
 const repository = 'https://github.com/MirraGamesAI/MirraGamesDocs';
+const base = '/MirraGamesDocs';
 
 /** Builds a sidebar group whose pages come from one content folder. */
 function group(label, russianLabel, directory) {
@@ -57,28 +59,42 @@ const topics = [
     items: [{ autogenerate: { directory: 'dreams-template' } }],
   },
   {
-    id: 'checklists',
-    label: { en: 'Publishing checklists', ru: 'Чеклисты публикации' },
-    link: '/checklists/webgl/',
-    icon: 'approve-check',
-    items: [{ autogenerate: { directory: 'checklists' } }],
+    id: 'checklists-web',
+    label: { en: 'Web publishing checklists', ru: 'Чек-листы публикации в вебе' },
+    link: '/checklists/web/',
+    icon: 'laptop',
+    items: ['checklists/web', 'checklists/web/common', group('Platforms', 'Площадки', 'checklists/web/platforms')],
+  },
+  {
+    id: 'checklists-mobile',
+    label: { en: 'Mobile publishing checklist', ru: 'Чек-лист мобильной публикации' },
+    link: '/checklists/mobile/',
+    icon: 'mobile-android',
+    items: ['checklists/mobile'],
   },
 ];
 
+/** Addresses of earlier site versions, kept alive for links from outside. */
+const redirects = Object.fromEntries(
+  ['en', 'ru'].map((locale) => [`/${locale}/checklists/webgl/`, `${base}/${locale}/checklists/web/`]),
+);
+
 export default defineConfig({
   site: 'https://mirragamesai.github.io',
-  base: '/MirraGamesDocs',
+  base,
   trailingSlash: 'always',
+  redirects,
   markdown: {
     // Rendered text keeps the source characters (straight quotes, plain hyphens).
-    processor: satteri({ hastPlugins: [guideMarkup], features: { smartPunctuation: false } }),
+    processor: satteri({ hastPlugins: [guideMarkup, checklistMarkup], features: { smartPunctuation: false } }),
   },
   integrations: [
     starlight({
       title: 'MirraGames Docs',
       description: 'MirraSDK, mirraSDK.js, DreamsTemplate and publishing checklists for web and mobile games.',
-      logo: { src: './src/assets/logo.svg' },
-      favicon: '/favicon.svg',
+      logo: { src: './src/assets/logo.png' },
+      favicon: '/favicon.png',
+      head: [{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: `${base}/apple-touch-icon.png` } }],
       defaultLocale: 'en',
       locales: {
         en: { label: 'English', lang: 'en' },

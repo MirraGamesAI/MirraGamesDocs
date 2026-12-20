@@ -22,10 +22,14 @@ products:
     description: The loading screen and page rules for Unity WebGL builds.
     link: dreams-template/
     icon: seti:html
-  - title: Publishing checklists
-    description: Every check a build must pass before release, for web and mobile.
-    link: checklists/webgl/
-    icon: approve-check
+  - title: Web publishing checklists
+    description: One common checklist and one for each web platform, every rule with its source.
+    link: checklists/web/
+    icon: laptop
+  - title: Mobile publishing checklist
+    description: Every check a mobile build must pass before release in app stores.
+    link: checklists/mobile/
+    icon: mobile-android
 ---
 
 ### Which one do I need

@@ -1,11 +1,14 @@
 ---
-// Starlight page content plus the checklist progress bar on pages with `checklist: true`.
-// The bar comes after the content so it can stay pinned to the bottom of the screen.
+// Starlight page content plus the checklist parts: the cards of a hub page (`checklistHub`) above
+// the content, and the progress bar on pages with `checklist: true` after it, so the bar can stay
+// pinned to the bottom of the screen.
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import ChecklistHub from './ChecklistHub.astro';
 import ChecklistProgress from './ChecklistProgress.astro';
 
 const { entry } = Astro.locals.starlightRoute;
 ---
 
+{entry.data.checklistHub && <ChecklistHub />}
 <Default><slot /></Default>
 {entry.data.checklist && <ChecklistProgress />}

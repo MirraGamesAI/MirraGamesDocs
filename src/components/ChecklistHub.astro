@@ -1,0 +1,259 @@
+---
+// The cards of a checklist hub page (`checklistHub` in the frontmatter, written by
+// `scripts/sync-sources.mjs`): the page description as a lead, the common checklist, then one card
+// for each platform. A card shows how many of its items are ticked in this browser.
+import { Icon } from '@astrojs/starlight/components';
+import { checklistKey, storagePrefix } from './checklist-storage';
+
+const { entry, id } = Astro.locals.starlightRoute;
+const hub = entry.data.checklistHub!;
+const t = Astro.locals.t;
+
+type Card = (typeof hub.platforms)[number];
+const storage = (card: Card) => checklistKey(`${id}/${card.link.replace(/\/$/, '')}`);
+---
+
+<checklist-hub class="not-content" data-prefix={storagePrefix}>
+  <p class="lead">{entry.data.description}</p>
+
+  <a class="card common" href={hub.common.link} data-checklist={storage(hub.common)} data-total={hub.common.total}>
+    <span class="icon" aria-hidden="true"><Icon name="approve-check-circle" size="1.375rem" /></span>
+    <span class="title">{hub.common.title}</span>
+    <span class="summary">{t('checklist.commonSummary')}</span>
+    <span class="meta">
+      <span>{t('checklist.checks', { count: hub.common.total })}</span>
+      <span>{t('checklist.required', { count: hub.common.required })}</span>
+      <span class="done" data-done hidden></span>
+    </span>
+    <span class="arrow" aria-hidden="true"><Icon name="right-arrow" size="1.125rem" /></span>
+    <span class="bar" aria-hidden="true"></span>
+  </a>
+
+  <h2>{t('checklist.platforms')}</h2>
+  <ul>
+    {
+      hub.platforms.map((platform) => (
+        <li>
+          <a class="card" href={platform.link} data-checklist={storage(platform)} data-total={platform.total}>
+            <span class="title">{platform.title}</span>
+            <span class="meta">
+              <span>{t('checklist.checks', { count: platform.total })}</span>
+              <span>{t('checklist.required', { count: platform.required })}</span>
+              <span class="done" data-done hidden />
+            </span>
+            <span class="bar" aria-hidden="true" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</checklist-hub>
+
+<script>
+  // Counts the ticked items of each card's checklist. Only ticked items have a key, so the number
+  // of keys under a checklist's prefix is its progress.
+  class ChecklistHub extends HTMLElement {
+    connectedCallback(): void {
+      this.#render();
+      window.addEventListener('storage', () => this.#render());
+      // A page restored from the back-forward cache keeps its old numbers.
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) this.#render();
+      });
+    }
+
+    #render(): void {
+      let keys: string[] = [];
+      try {
+        keys = Object.keys(localStorage);
+      } catch {
+        // Storage unavailable (private mode or blocked): the cards show no progress.
+      }
+      for (const card of this.querySelectorAll<HTMLElement>('[data-checklist]')) {
+        const prefix = `${this.dataset.prefix}${card.dataset.checklist}:`;
+        const total = Number(card.dataset.total);
+        const done = Math.min(total, keys.filter((key) => key.startsWith(prefix)).length);
+        card.style.setProperty('--progress', total ? `${(done / total) * 100}%` : '0%');
+        card.toggleAttribute('data-started', done > 0);
+        card.toggleAttribute('data-complete', total > 0 && done === total);
+        const label = card.querySelector<HTMLElement>('[data-done]');
+        if (label) {
+          label.textContent = `${done} / ${total}`;
+          label.hidden = done === 0;
+        }
+      }
+    }
+  }
+
+  customElements.define('checklist-hub', ChecklistHub);
+</script>
+
+<style>
+  checklist-hub {
+    display: block;
+    margin-bottom: 2.5rem;
+  }
+
+  .lead {
+    margin: 0 0 1.5rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-lg);
+    line-height: 1.6;
+  }
+
+  h2 {
+    margin: 2rem 0 0.75rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 0.875rem 1rem 1rem;
+    overflow: hidden;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.75rem;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    box-shadow: var(--sl-shadow-sm);
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .card:hover,
+  .card:focus-visible {
+    border-color: var(--sl-color-accent);
+    box-shadow: var(--sl-shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .card:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  .title {
+    color: var(--sl-color-white);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
+    font-size: var(--sl-text-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+  }
+
+  .meta > span + span:not(.done) {
+    color: var(--sl-color-gray-3);
+  }
+
+  .done {
+    margin-inline-start: auto;
+    color: var(--sl-color-text-accent);
+    font-weight: 600;
+  }
+
+  .card[data-complete] .done {
+    color: var(--sl-color-green);
+  }
+
+  /* Progress along the bottom edge, drawn only once an item is ticked. */
+  .bar {
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: linear-gradient(hsl(230, 100%, 58%), hsl(230, 100%, 58%)) left / var(--progress, 0%) 100% no-repeat;
+  }
+
+  .card[data-complete] .bar {
+    background-image: linear-gradient(var(--sl-color-green), var(--sl-color-green));
+  }
+
+  .common {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    column-gap: 0.875rem;
+    row-gap: 0.25rem;
+    align-items: start;
+    height: auto;
+    padding: 1.125rem 1.125rem 1.25rem;
+    border-color: color-mix(in srgb, var(--sl-color-accent) 45%, var(--sl-color-hairline-light));
+    background: color-mix(in srgb, var(--sl-color-accent-low) 45%, var(--sl-color-bg));
+  }
+
+  .common .icon {
+    grid-row: 1 / span 3;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.625rem;
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+  }
+
+  .common .title {
+    grid-column: 2;
+    font-size: var(--sl-text-lg);
+  }
+
+  .common .summary,
+  .common .meta {
+    grid-column: 2 / -1;
+  }
+
+  .common .summary {
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+  }
+
+  .common .meta {
+    margin-top: 0.25rem;
+  }
+
+  .arrow {
+    grid-column: 3;
+    grid-row: 1;
+    color: var(--sl-color-gray-3);
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+
+  .common:hover .arrow,
+  .common:focus-visible .arrow {
+    color: var(--sl-color-accent);
+    transform: translateX(2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .arrow {
+      transition: none;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: none;
+    }
+  }
+</style>

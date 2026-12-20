@@ -1,6 +1,6 @@
 ---
 title: Главная
-description: Инструкции и справочник API для MirraSDK, mirraSDK.js, DreamsTemplate и чеклистов публикации.
+description: Инструкции и справочник API для MirraSDK, mirraSDK.js, DreamsTemplate и чек-листов публикации.
 template: splash
 hero:
   title: MirraGames Docs
@@ -22,14 +22,18 @@ products:
     description: Экран загрузки и правила страницы для WebGL-сборок Unity.
     link: dreams-template/
     icon: seti:html
-  - title: Чеклисты публикации
-    description: Все проверки, которые сборка проходит перед релизом, для веба и мобильных.
-    link: checklists/webgl/
-    icon: approve-check
+  - title: Чек-листы публикации в вебе
+    description: Общий чек-лист и по одному на каждую веб-площадку, у каждого правила есть источник.
+    link: checklists/web/
+    icon: laptop
+  - title: Чек-лист мобильной публикации
+    description: Все проверки, которые мобильная сборка проходит перед релизом в магазинах приложений.
+    link: checklists/mobile/
+    icon: mobile-android
 ---
 
 ### Что мне нужно
 
 1. Игра на Unity: установите MirraSDK для Unity, а для WebGL-сборок используйте DreamsTemplate. Для сборок Playgama используйте вместо него шаблон `Bridge`.
 2. HTML5-игра без Unity: используйте mirraSDK.js.
-3. Сборка готова к отправке: сначала пройдите чеклист публикации для ее платформы.
+3. Сборка готова к отправке: сначала пройдите чек-лист публикации для ее платформы.
