@@ -2,7 +2,7 @@
 
 Documentation site for MirraSDK, mirraSDK.js, DreamsTemplate and the MirraGames publishing checklists, in English and Russian.
 
-The site lives at [mirragamesai.github.io/MirraGamesDocs](https://mirragamesai.github.io/MirraGamesDocs/). It is built with Astro Starlight from plain Markdown and deployed to GitHub Pages on every change to `main` and twice a day.
+The site lives at [mirradev.com](https://mirradev.com/). It is built with Astro Starlight from plain Markdown and deployed to GitHub Pages on every change to `main` and twice a day.
 
 ### Features
 

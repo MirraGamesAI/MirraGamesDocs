@@ -9,7 +9,6 @@ import guideMarkup from './src/plugins/guide-markup.mjs';
 import checklistMarkup from './src/plugins/checklist-markup.mjs';
 
 const repository = 'https://github.com/MirraGamesAI/MirraGamesDocs';
-const base = '/MirraGamesDocs';
 
 /** Builds a sidebar group whose pages come from one content folder. */
 function group(label, russianLabel, directory) {
@@ -76,12 +75,11 @@ const topics = [
 
 /** Addresses of earlier site versions, kept alive for links from outside. */
 const redirects = Object.fromEntries(
-  ['en', 'ru'].map((locale) => [`/${locale}/checklists/webgl/`, `${base}/${locale}/checklists/web/`]),
+  ['en', 'ru'].map((locale) => [`/${locale}/checklists/webgl/`, `/${locale}/checklists/web/`]),
 );
 
 export default defineConfig({
-  site: 'https://mirragamesai.github.io',
-  base,
+  site: 'https://mirradev.com',
   trailingSlash: 'always',
   redirects,
   markdown: {
@@ -94,7 +92,7 @@ export default defineConfig({
       description: 'MirraSDK, mirraSDK.js, DreamsTemplate and publishing checklists for web and mobile games.',
       logo: { src: './src/assets/logo.png' },
       favicon: '/favicon.png',
-      head: [{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: `${base}/apple-touch-icon.png` } }],
+      head: [{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } }],
       defaultLocale: 'en',
       locales: {
         en: { label: 'English', lang: 'en' },
